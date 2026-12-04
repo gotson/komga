@@ -557,8 +557,8 @@
     },
     "edit_user_restrictions": {
       "age_restriction": {
-        "allow_under": "Permitir solo para menores de",
-        "exclude_over": "Excluir para mayores de",
+        "allow_under": "Permitir hasta (inclusivo)",
+        "exclude_over": "Excluir desde (inclusivo)",
         "none": "Sin restricción"
       },
       "edit_restrictions_for": "Editar restricciones para {name}",
