@@ -20,7 +20,7 @@
   "account_settings": {
     "account_settings": "Postavke računa",
     "api_key": {
-      "created_date": "Datum kreiranja: {date}",
+      "created_date": "Datum stvaranja: {date}",
       "force_kobo_sync": "Koristi Kobo sinkronizaciju",
       "generate_api_key": "Generiraj API ključ",
       "no_keys": "Još nije stvoren nijedan API ključ"
@@ -105,7 +105,7 @@
     "move_next_exit": "Klikni ili pritisni „Dalje” za zatvaranje čitača.",
     "move_previous": "Ponovo pritisni „Prethodno” za prelaženje na prethodnu knjigu.",
     "notification_poster_set_book": "Trenutačna stranica je sada postavljena kao poster knjige.",
-    "notification_poster_set_readlist": "Trenutačna stranica je sada postavljena kao poster liste čitanja.",
+    "notification_poster_set_readlist": "Trenutačna stranica je sada postavljena kao poster popisa čitanja.",
     "notification_poster_set_series": "Trenutačna stranica je sada postavljena kao poster serije.",
     "paged_reader_layout": {
       "double": "Dvije stranice",
@@ -123,7 +123,7 @@
       "width_shrink_only": "Prilagodi širinu (samo smanjivanje)"
     },
     "set_current_page_as_book_poster": "Postavi stranicu kao poster za knjigu",
-    "set_current_page_as_readlist_poster": "Postavi stranicu kao poster za listu čitanja",
+    "set_current_page_as_readlist_poster": "Postavi stranicu kao poster za popis čitanja",
     "set_current_page_as_series_poster": "Postavi stranicu kao poster za seriju",
     "settings": {
       "always_fullscreen": "Uvijek u cjeloekranskom prikazu",
@@ -180,12 +180,12 @@
     "format": "FORMAT",
     "isbn": "ISBN",
     "links": "POVEZNICE",
-    "navigation_within_readlist": "Navigacija unutar liste čitanja: {name}",
+    "navigation_within_readlist": "Navigacija unutar popisa čitanja: {name}",
     "outdated_tooltip": "Datoteka za ovu knjigu je promijenjena. Ova se knjiga mora ponovno analizirati",
     "read_book": "Čitaj knjigu",
     "read_incognito": "Čitaj inkognito",
     "remove_from_collection": "Ukloni knjigu iz zbirke",
-    "remove_from_readlist": "Ukloni knjigu iz liste čitanja",
+    "remove_from_readlist": "Ukloni knjigu iz popisa čitanja",
     "size": "VELIČINA"
   },
   "browse_collection": {
@@ -195,7 +195,7 @@
   },
   "browse_readlist": {
     "edit_elements": "Uredi elemente",
-    "edit_readlist": "Uredi listu čitanja",
+    "edit_readlist": "Uredi popis čitanja",
     "manual_ordering": "ručno razvrstavanje"
   },
   "browse_series": {
@@ -215,7 +215,7 @@
     "any_of": "Bilo koje od",
     "book": "Knjiga",
     "books": "Knjige",
-    "books_n": "Nema knjige | 1 knjiga | {count} knjige",
+    "books_n": "Nema knjige | 1 knjiga | {count} knjige | {count} knjiga",
     "books_total": "{count} / {total} knjiga",
     "cancel": "Odustani",
     "cbx": "Arhive stripova",
@@ -239,8 +239,8 @@
     "filter_no_matches": "Aktivni filtar nema podudaranja",
     "genre": "Žanr",
     "go_to_collection": "Idi na zbirku",
-    "go_to_library": "Idi na biblioteku",
-    "go_to_readlist": "Idi na listu čitanja",
+    "go_to_library": "Idi u biblioteku",
+    "go_to_readlist": "Idi na popis čitanja",
     "go_to_series": "Idi na seriju",
     "i_understand": "Razumijem",
     "library": "Biblioteka",
@@ -257,17 +257,17 @@
     "page": "Stranica",
     "page_number": "Broj stranice",
     "pages": "stranice",
-    "pages_left": "Nema preostalih stranica | 1 stranica preostala | {count} stranica preostalo",
-    "pages_n": "Nema stranica | 1 stranica | {count} stranica",
+    "pages_left": "Nema preostalih stranica | 1 stranica preostala | {count} stranice preostale | {count} stranica preostalo",
+    "pages_n": "Nema stranica | 1 stranica | {count} stranice | {count} stranica",
     "password": "Lozinka",
     "pdf": "PDF",
-    "pending_tasks": "Nema zadataka na čekanju | 1 zadatak na čekanju | {count} zadataka na čekanju",
+    "pending_tasks": "Nema zadataka na čekanju | 1 zadatak na čekanju | {count} zadatka na čekanju | {count} zadataka na čekanju",
     "pinned_libraries": "Prikvačene biblioteke",
     "publisher": "Izdavač",
     "read": "Čitaj",
     "read_on": "Čitaj {date}",
-    "readlist": "Lista čitanja",
-    "readlists": "Liste čitanja",
+    "readlist": "Popis čitanja",
+    "readlists": "Popisi čitanja",
     "remember-me": "Zapamti me",
     "reorder": "Promijeni redoslijed",
     "required": "Obavezno",
@@ -299,18 +299,18 @@
     "book_series": "Serija: {name}",
     "button_import": "Uvezi",
     "button_match": "Usporedi",
-    "comicrack_preambule_html": "Postojeće ComicRack liste čitanja možeš uvesti u <code>.cbl</code> formatu.<br>Komga će pokušati uskladiti danu seriju i broj knjige sa serijama i knjigama u tvojim bibliotekema.",
+    "comicrack_preambule_html": "Postojeći ComicRack popisi čitanja možeš uvesti u <code>.cbl</code> formatu.<br>Komga će pokušati uskladiti danu seriju i broj knjige sa serijama i knjigama u tvojim bibliotekema.",
     "dialog_confirmation": {
       "body": "{unmatched} / {total} knjiga se ne podudaraju",
       "body2": "{duplicates} / {total} knjiga je duplicirano",
       "create": "Svejedno stvori",
       "title": "Neke se knjige ne podudaraju"
     },
-    "field_file_label": "ComicRack lista čitanja (.cbl)",
-    "field_files_label": "ComicRack liste čitanja (.cbl)",
-    "import_read_lists": "Uvezi liste čitanja",
+    "field_file_label": "ComicRack popis čitanja (.cbl)",
+    "field_files_label": "ComicRack popisi čitanja (.cbl)",
+    "import_read_lists": "Uvezi popis čitanja",
     "imported_as": "Uvezeno kao {name}",
-    "readlist_created": "Stvorena lista čitanja: {name}",
+    "readlist_created": "Stvoreni popis čitanja: {name}",
     "requested_number": "Zatraženi broj",
     "requested_series": "Zatražene serije",
     "results_preambule": "Ispod se nalazi rezultat uvoza. Pored toga možeš provjeriti nepodudarajuće knjige za svaku datu datoteku.",
@@ -328,7 +328,7 @@
     },
     "add_to_collection": {
       "button_create": "Stvori",
-      "card_collection_subtitle": "Nema serije | 1 serija | {count} serije",
+      "card_collection_subtitle": "Nema serije | 1 serija | {count} serije | {count} serija",
       "dialog_title": "Dodaj u zbirku",
       "field_search_create": "Traži ili stvori zbirku",
       "field_search_create_error": "Zbirka s ovim imenom već postoji",
@@ -336,11 +336,11 @@
     },
     "add_to_readlist": {
       "button_create": "Stvori",
-      "card_readlist_subtitle": "Nema knjige | 1 knjiga | {count} knjige",
-      "dialog_title": "Dodaj u listu čitanja",
-      "field_search_create": "Traži ili stvori listu čitanja",
-      "field_search_create_error": "Lista čitanja s ovim imenom već postoji",
-      "label_no_matching_readlist": "Nema podudarajuće liste čitanja"
+      "card_readlist_subtitle": "Nema knjige | 1 knjiga | {count} knjige | {count} knjiga",
+      "dialog_title": "Dodaj u popis čitanja",
+      "field_search_create": "Traži ili stvori popis čitanja",
+      "field_search_create_error": "Popis čitanja s ovim imenom već postoji",
+      "label_no_matching_readlist": "Nema podudarajućeg popisa čitanja"
     },
     "add_user": {
       "button_cancel": "Odustani",
@@ -391,12 +391,12 @@
     },
     "delete_readlist": {
       "button_confirm": "Izbriši",
-      "confirm_delete": "Da, izbriši listu čitanja „{name}”",
-      "confirm_delete_multiple": "Da, izbriši {count} liste čitanja",
-      "dialog_title": "Izbriši listu čitanja",
-      "dialog_title_multiple": "Izbriši liste čitanja",
-      "warning_html": "Lista čitanja <b>{name}</b> će se ukloniti s ovog servera. Tvoje se medijske datoteke neće promijeniti. Ovo je <b>nepovratna radnja</b>. Nastaviti?",
-      "warning_multiple_html": "{count} lista čitanja će se ukloniti s ovog servera. Tvoje se medijske datoteke neće promijeniti. Ovo je <b>nepovratna radnja</b>. Nastaviti?"
+      "confirm_delete": "Da, izbriši popis čitanja „{name}”",
+      "confirm_delete_multiple": "Da, izbriši {count} popisa čitanja",
+      "dialog_title": "Izbriši popis čitanja",
+      "dialog_title_multiple": "Izbriši popise čitanja",
+      "warning_html": "Popis čitanja <b>{name}</b> će se ukloniti s ovog servera. Tvoje se medijske datoteke neće promijeniti. Ovo je <b>nepovratna radnja</b>. Nastaviti?",
+      "warning_multiple_html": "{count} popisa čitanja će se ukloniti s ovog servera. Tvoje se medijske datoteke neće promijeniti. Ovo je <b>nepovratna radnja</b>. Nastaviti?"
     },
     "delete_series": {
       "button_confirm": "Izbriši",
@@ -418,7 +418,7 @@
       "button_cancel": "Odustani",
       "button_confirm": "Spremi promjene",
       "copy_from": "Kopiraj iz {field}",
-      "dialog_title_multiple": "Uredi {count} knjigu | Uredi {count} knjige",
+      "dialog_title_multiple": "{count}Uredi {count} knjigu | Uredi {count} knjige | Uredi {count} knjiga",
       "dialog_title_single": "Uredi {book}",
       "field_alternate_title": "Alternativni naslov",
       "field_isbn": "ISBN",
@@ -469,7 +469,7 @@
       "field_import_barcode_isbn": "ISBN barkod",
       "field_import_comicinfo_book": "Metapodaci knjige",
       "field_import_comicinfo_collections": "Zbirke",
-      "field_import_comicinfo_readlists": "Liste čitanja",
+      "field_import_comicinfo_readlists": "Popis čitanja",
       "field_import_comicinfo_series": "Metapodaci serije",
       "field_import_comicinfo_series_append_volume": "Dodaj svezak naslovu serije",
       "field_import_epub_book": "Metapodaci knjige",
@@ -508,23 +508,23 @@
     "edit_readlist": {
       "button_cancel": "Odustani",
       "button_confirm": "Spremi promjene",
-      "dialog_title": "Uredi listu čitanja",
+      "dialog_title": "Uredi popis čitanja",
       "field_manual_ordering": "Ručno razvrstavanje",
       "field_name": "Ime",
       "field_summary": "Sažetak",
-      "label_ordering": "Knjige u listi čitanja se standardno razvrstavaju ručno. Ručno razvrstavanje možeš deaktivirati za razvrstavanje po datumu izdanja.",
+      "label_ordering": "Knjige u popisu čitanja se standardno razvrstavaju ručno. Ručno razvrstavanje možeš deaktivirati za razvrstavanje po datumu izdanja.",
       "tab_general": "Općenito",
       "tab_poster": "Poster"
     },
     "edit_recommended": {
       "button_confirm": "Spremi promjene",
-      "button_reset": "Resetiraj na standardne vrijednosti",
+      "button_reset": "Resetiraj na standardne postavke",
       "dialog_title": "Uredi prikaz preporučenih"
     },
     "edit_series": {
       "button_cancel": "Odustani",
       "button_confirm": "Spremi promjene",
-      "dialog_title_multiple": "Uredi {count} seriju | Uredi {count} serije",
+      "dialog_title_multiple": "{count}Uredi {count} seriju | Uredi {count} serije | Uredi {count} serija",
       "dialog_title_single": "Uredi {series}",
       "field_age_rating": "Dobna klasifikacija",
       "field_age_rating_error": "Dobna klasifikacija mora biti 0 ili više",
@@ -673,7 +673,7 @@
     },
     "info": "Brisanje duplih stranica će promijeniti tvoje datoteke. Izradi sigurnosnu kopiju datoteka i koristi ručno brisanje prije korištenja automatskog brisanja.",
     "known": "Poznate",
-    "matches_n": "Nema podudaranja | 1 podudaranje | {count} podudaranja",
+    "matches_n": "Nema podudaranja | 1 podudaranje | {count} podudaranja | {count} podudaranja",
     "new": "Nove",
     "saved_size": "Spremljeno {size}",
     "title": "Duple stranice",
@@ -807,7 +807,7 @@
     "ERR_1006": "Knjiga ne sadrži nijednu stranicu",
     "ERR_1007": "Neki unosi se nisu mogli analizirati",
     "ERR_1008": "Nepoznata greška tijekom preuzimanja unosa knjige",
-    "ERR_1009": "Lista čitanja s tim imenom već postoji",
+    "ERR_1009": "Popis čitanja s tim imenom već postoji",
     "ERR_1015": "Greška tijekom deserijaliziranja ComicRack CBL-a",
     "ERR_1016": "Mapa nije dostupna ili nije mapa",
     "ERR_1017": "Nije moguće pretražiti mapu koja je dio postojeće biblioteke",
@@ -816,7 +816,7 @@
     "ERR_1020": "Knjiga za nadogradnju ne pripada navedenoj seriji",
     "ERR_1021": "Odredišna datoteka već postoji",
     "ERR_1022": "Nije bilo moguće pretražiti novu uvezenu knjigu",
-    "ERR_1023": "Knjiga već postoji u listi čitanja",
+    "ERR_1023": "Knjiga već postoji u popisu čitanja",
     "ERR_1024": "Greška u OAuth2 prijavi: nema e-mail adrese",
     "ERR_1025": "Greška u OAuth2 prijavi: ne postoji lokalni korisnik s tom e-mail adresom",
     "ERR_1026": "Greška u OpenID Connect prijavi: e-mail adresa nije potvrđena",
@@ -877,7 +877,7 @@
     "browse_books": "Knjige",
     "browse_series": "Serije",
     "collections": "Zbirke",
-    "readlists": "Liste čitanja",
+    "readlists": "Popisi čitanja",
     "recommended": "Preporučeno"
   },
   "login": {
@@ -896,12 +896,12 @@
   },
   "menu": {
     "add_to_collection": "Dodaj u zbirku",
-    "add_to_readlist": "Dodaj u listu čitanja",
+    "add_to_readlist": "Dodaj u popis čitanja",
     "analyze": "Analiziraj",
     "bulk_edit_metadata": "Grupno uređivanje metapodataka",
     "delete": "Izbriši",
     "deselect_all": "Odznači sve",
-    "download_readlist": "Preuzmi listu čitanja",
+    "download_readlist": "Preuzmi popis čitanja",
     "download_series": "Preuzmi seriju",
     "edit": "Uredi",
     "edit_metadata": "Uredi metapodatke",
@@ -953,8 +953,8 @@
     }
   },
   "readlists_expansion_panel": {
-    "manage_readlist": "Upravljaj listom čitanja",
-    "title": "{name} lista čitanja"
+    "manage_readlist": "Upravljaj popisom čitanja",
+    "title": "{name} popis čitanja"
   },
   "search": {
     "no_results": "Pretraga nije vratila nijedan rezultat",
@@ -975,7 +975,7 @@
       "button_scan_libraries_deep": "Pretraži sve biblioteke (duboko)",
       "button_shutdown": "Isključi",
       "download_log": "Preuzmi log-datoteku",
-      "notification_tasks_cancelled": "Nema zadataka za prekidanje | Jedan zadatak prekinut | {count} zadatka prekinuta",
+      "notification_tasks_cancelled": "Nema zadataka za prekidanje | Jedan zadatak prekinut | {count} zadatka prekinuta | {count} zadataka prekinuto",
       "section_title": "Upravljanje serverima"
     },
     "tab_title": "Server",
@@ -992,7 +992,7 @@
     },
     "hint_kobo_port": "Postavi samo u slučaju problema sa sinkronizacijom naslovnica i preuzimanja",
     "label_delete_empty_collections": "Izbriši prazne zbirke nakon pretraživanja",
-    "label_delete_empty_readlists": "Izbriši prazne liste čitanja nakon pretraživanja",
+    "label_delete_empty_readlists": "Izbriši prazne popise čitanja nakon pretraživanja",
     "label_kepubify_path": "Staza do kepubify",
     "label_kobo_port": "Eksterni priključak Kobo sinkronizacije",
     "label_kobo_proxy": "Zahtjevi servera Kobo sinkronizacije za Kobo trgovinu",
