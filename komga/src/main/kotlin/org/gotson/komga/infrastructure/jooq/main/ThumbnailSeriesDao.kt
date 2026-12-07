@@ -65,15 +65,16 @@ class ThumbnailSeriesDao(
       .where(ts.ID.eq(thumbnailId))
       .fetchOne(ts.SERIES_ID)
 
-  // only the id: findSelectedBySeriesIdOrNull would also load the thumbnail image, which a 304 answer is meant to skip
-  override fun findSelectedIdBySeriesIdOrNull(seriesId: String): String? =
+  // not the image: findSelectedBySeriesIdOrNull would also load it, which a 304 answer is meant to skip
+  override fun findSelectedIdAndUrlBySeriesIdOrNull(seriesId: String): Pair<String, URL?>? =
     dslRO
-      .select(ts.ID)
+      .select(ts.ID, ts.URL)
       .from(ts)
       .where(ts.SERIES_ID.eq(seriesId))
       .and(ts.SELECTED.isTrue)
       .limit(1)
-      .fetchOne(ts.ID)
+      .fetchOne()
+      ?.let { it.value1() to it.value2()?.let { url -> URL(url) } }
 
   override fun findSelectedBySeriesIdOrNull(seriesId: String): ThumbnailSeries? =
     dslRO

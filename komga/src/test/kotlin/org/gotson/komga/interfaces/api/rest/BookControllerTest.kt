@@ -812,6 +812,61 @@ class BookControllerTest(
   inner class HttpCache {
     @Test
     @WithMockCustomUser
+    fun `given sidecar thumbnail changed or deleted on disk when getting thumbnail with cache headers then returns no 304`() {
+      makeSeries(name = "series", libraryId = library.id).let { series ->
+        seriesLifecycle.createSeries(series).also { created ->
+          val books = listOf(makeBook("1.cbr", libraryId = library.id))
+          seriesLifecycle.addBooks(created, books)
+        }
+      }
+
+      val book = bookRepository.findAll().first()
+      val sidecar = Files.createTempFile("cover", ".jpg").toFile().apply { deleteOnExit() }
+      sidecar.writeBytes(Random.nextBytes(10))
+      bookLifecycle.addThumbnailForBook(
+        ThumbnailBook(
+          url = sidecar.toURI().toURL(),
+          bookId = book.id,
+          type = ThumbnailBook.Type.SIDECAR,
+          fileSize = 0,
+          mediaType = "",
+          dimension = Dimension(0, 0),
+        ),
+        MarkSelectedPreference.YES,
+      )
+
+      val url = "/api/v1/books/${book.id}/thumbnail"
+      val etag =
+        mockMvc
+          .get(url)
+          .andReturn()
+          .response
+          .getHeader(HttpHeaders.ETAG)!!
+
+      mockMvc
+        .get(url) { headers { ifNoneMatch = listOf(etag) } }
+        .andExpect { status { isNotModified() } }
+
+      // same name, new content, no scan in between
+      sidecar.writeBytes(Random.nextBytes(10))
+      sidecar.setLastModified(sidecar.lastModified() + 10_000)
+
+      val response = mockMvc.get(url) { headers { ifNoneMatch = listOf(etag) } }.andReturn().response
+      assertThat(response.status).isEqualTo(200)
+      assertThat(response.getHeader(HttpHeaders.ETAG)).isNotEqualTo(etag)
+
+      sidecar.delete()
+
+      assertThat(
+        mockMvc
+          .get(url) { headers { ifNoneMatch = listOf(response.getHeader(HttpHeaders.ETAG)!!) } }
+          .andReturn()
+          .response.status,
+      ).isNotEqualTo(304)
+    }
+
+    @Test
+    @WithMockCustomUser
     fun `given request with cache headers when getting thumbnail then returns 304 not modified`() {
       makeSeries(name = "series", libraryId = library.id).let { series ->
         seriesLifecycle.createSeries(series).also { created ->
@@ -841,7 +896,7 @@ class BookControllerTest(
           .andReturn()
           .response
 
-      assertThat(response.getHeader(HttpHeaders.ETAG)).isEqualTo("\"${bookLifecycle.getThumbnailId(book.id)}\"")
+      assertThat(response.getHeader(HttpHeaders.ETAG)).isEqualTo("\"${bookLifecycle.getThumbnailETag(book.id)}\"")
 
       mockMvc
         .get(url) {

@@ -271,16 +271,16 @@ class SeriesLifecycle(
   }
 
   /**
-   * The id of the thumbnail [getThumbnailBytes] would return, without reading the image: the series' own thumbnail,
-   * else the thumbnail of the book used as cover. It changes whenever the image changes, so it can be used as an ETag.
-   * Skips the housekeeping of [getSelectedThumbnail] for a deleted sidecar file, so the id can be stale until it runs.
+   * An ETag for the thumbnail [getThumbnailBytes] would return, without reading the image: the series' own thumbnail,
+   * else the thumbnail of the book used as cover. See [thumbnailETag].
    */
-  fun getThumbnailId(
+  fun getThumbnailETag(
     seriesId: String,
     userId: String,
-  ): String? =
-    thumbnailsSeriesRepository.findSelectedIdBySeriesIdOrNull(seriesId)
-      ?: getCoverBookId(seriesId, userId)?.let { bookLifecycle.getThumbnailId(it) }
+  ): String? {
+    thumbnailsSeriesRepository.findSelectedIdAndUrlBySeriesIdOrNull(seriesId)?.let { (id, url) -> return thumbnailETag(id, url) }
+    return getCoverBookId(seriesId, userId)?.let { bookLifecycle.getThumbnailETag(it) }
+  }
 
   /**
    * The book whose thumbnail is used when the series has no thumbnail of its own, following the library's series cover setting

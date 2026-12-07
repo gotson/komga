@@ -1,13 +1,14 @@
 package org.gotson.komga.domain.persistence
 
 import org.gotson.komga.domain.model.ThumbnailSeries
+import java.net.URL
 
 interface ThumbnailSeriesRepository {
   fun findByIdOrNull(thumbnailId: String): ThumbnailSeries?
 
   fun findSelectedBySeriesIdOrNull(seriesId: String): ThumbnailSeries?
 
-  fun findSelectedIdBySeriesIdOrNull(seriesId: String): String?
+  fun findSelectedIdAndUrlBySeriesIdOrNull(seriesId: String): Pair<String, URL?>?
 
   fun findAllBySeriesId(seriesId: String): Collection<ThumbnailSeries>
 

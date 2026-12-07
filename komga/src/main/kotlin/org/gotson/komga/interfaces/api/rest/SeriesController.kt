@@ -481,8 +481,8 @@ class SeriesController(
   ): ByteArray? {
     contentRestrictionChecker.checkContentRestrictionSeries(principal.user, seriesId)
 
-    // answer 304 before reading the image: the thumbnail id changes whenever the thumbnail changes
-    if (seriesLifecycle.getThumbnailId(seriesId, principal.user.id)?.let { request.checkNotModified(it) } == true) return null
+    // answer 304 before reading the image: the ETag changes whenever the thumbnail changes
+    if (seriesLifecycle.getThumbnailETag(seriesId, principal.user.id)?.let { request.checkNotModified(it) } == true) return null
 
     return seriesLifecycle.getThumbnailBytes(seriesId, principal.user.id)
       ?: throw ResponseStatusException(HttpStatus.NOT_FOUND)
