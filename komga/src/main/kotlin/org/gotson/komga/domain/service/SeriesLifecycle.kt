@@ -267,25 +267,42 @@ class SeriesLifecycle(
       return getBytesFromThumbnailSeries(it)
     }
 
-    seriesRepository.findByIdOrNull(seriesId)?.let { series ->
-      val bookId =
-        when (libraryRepository.findById(series.libraryId).seriesCover) {
-          Library.SeriesCover.FIRST -> bookRepository.findFirstIdInSeriesOrNull(seriesId)
-          Library.SeriesCover.FIRST_UNREAD_OR_FIRST ->
-            bookRepository.findFirstUnreadIdInSeriesOrNull(seriesId, userId)
-              ?: bookRepository.findFirstIdInSeriesOrNull(seriesId)
-
-          Library.SeriesCover.FIRST_UNREAD_OR_LAST ->
-            bookRepository.findFirstUnreadIdInSeriesOrNull(seriesId, userId)
-              ?: bookRepository.findLastIdInSeriesOrNull(seriesId)
-
-          Library.SeriesCover.LAST -> bookRepository.findLastIdInSeriesOrNull(seriesId)
-        }
-      if (bookId != null) return bookLifecycle.getThumbnailBytes(bookId)?.bytes
-    }
-
-    return null
+    return getCoverBookId(seriesId, userId)?.let { bookLifecycle.getThumbnailBytes(it)?.bytes }
   }
+
+  /**
+   * The id of the thumbnail [getThumbnailBytes] would return, without reading the image: the series' own thumbnail,
+   * else the thumbnail of the book used as cover. It changes whenever the image changes, so it can be used as an ETag.
+   * Skips the housekeeping of [getSelectedThumbnail] for a deleted sidecar file, so the id can be stale until it runs.
+   */
+  fun getThumbnailId(
+    seriesId: String,
+    userId: String,
+  ): String? =
+    thumbnailsSeriesRepository.findSelectedIdBySeriesIdOrNull(seriesId)
+      ?: getCoverBookId(seriesId, userId)?.let { bookLifecycle.getThumbnailId(it) }
+
+  /**
+   * The book whose thumbnail is used when the series has no thumbnail of its own, following the library's series cover setting
+   */
+  private fun getCoverBookId(
+    seriesId: String,
+    userId: String,
+  ): String? =
+    seriesRepository.findByIdOrNull(seriesId)?.let { series ->
+      when (libraryRepository.findById(series.libraryId).seriesCover) {
+        Library.SeriesCover.FIRST -> bookRepository.findFirstIdInSeriesOrNull(seriesId)
+        Library.SeriesCover.FIRST_UNREAD_OR_FIRST ->
+          bookRepository.findFirstUnreadIdInSeriesOrNull(seriesId, userId)
+            ?: bookRepository.findFirstIdInSeriesOrNull(seriesId)
+
+        Library.SeriesCover.FIRST_UNREAD_OR_LAST ->
+          bookRepository.findFirstUnreadIdInSeriesOrNull(seriesId, userId)
+            ?: bookRepository.findLastIdInSeriesOrNull(seriesId)
+
+        Library.SeriesCover.LAST -> bookRepository.findLastIdInSeriesOrNull(seriesId)
+      }
+    }
 
   fun addThumbnailForSeries(
     thumbnail: ThumbnailSeries,

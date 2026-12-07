@@ -7,6 +7,8 @@ interface ThumbnailSeriesRepository {
 
   fun findSelectedBySeriesIdOrNull(seriesId: String): ThumbnailSeries?
 
+  fun findSelectedIdBySeriesIdOrNull(seriesId: String): String?
+
   fun findAllBySeriesId(seriesId: String): Collection<ThumbnailSeries>
 
   fun findAllBySeriesIdIdAndType(

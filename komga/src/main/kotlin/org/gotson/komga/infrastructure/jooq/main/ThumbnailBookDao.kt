@@ -49,6 +49,16 @@ class ThumbnailBookDao(
       .fetchOneInto(tb)
       ?.toDomain()
 
+  // only the id: findSelectedByBookIdOrNull would also load the thumbnail image, which a 304 answer is meant to skip
+  override fun findSelectedIdByBookIdOrNull(bookId: String): String? =
+    dslRO
+      .select(tb.ID)
+      .from(tb)
+      .where(tb.BOOK_ID.eq(bookId))
+      .and(tb.SELECTED.isTrue)
+      .limit(1)
+      .fetchOne(tb.ID)
+
   override fun findSelectedByBookIdOrNull(bookId: String): ThumbnailBook? =
     dslRO
       .selectFrom(tb)

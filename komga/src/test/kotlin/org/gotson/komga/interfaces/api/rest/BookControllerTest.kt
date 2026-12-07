@@ -841,6 +841,8 @@ class BookControllerTest(
           .andReturn()
           .response
 
+      assertThat(response.getHeader(HttpHeaders.ETAG)).isEqualTo("\"${bookLifecycle.getThumbnailId(book.id)}\"")
+
       mockMvc
         .get(url) {
           headers {

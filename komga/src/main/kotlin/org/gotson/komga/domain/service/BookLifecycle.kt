@@ -216,6 +216,13 @@ class BookLifecycle(
     return selected
   }
 
+  /**
+   * The id of the thumbnail [getThumbnailBytes] would return, without reading the image.
+   * It changes whenever the thumbnail changes, so it can be used as an ETag.
+   * Skips the housekeeping of [getThumbnail] for a deleted sidecar file, so the id can be stale until it runs.
+   */
+  fun getThumbnailId(bookId: String): String? = thumbnailBookRepository.findSelectedIdByBookIdOrNull(bookId)
+
   fun getThumbnailBytes(
     bookId: String,
     resizeTo: Int? = null,

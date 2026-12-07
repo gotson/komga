@@ -333,8 +333,12 @@ class BookController(
   fun getBookThumbnail(
     @AuthenticationPrincipal principal: KomgaPrincipal,
     @PathVariable bookId: String,
-  ): ByteArray {
+    request: WebRequest,
+  ): ByteArray? {
     contentRestrictionChecker.checkContentRestrictionBook(principal.user, bookId)
+
+    // answer 304 before reading the image: the thumbnail id changes whenever the thumbnail changes
+    if (bookLifecycle.getThumbnailId(bookId)?.let { request.checkNotModified(it) } == true) return null
 
     return bookLifecycle.getThumbnailBytes(bookId)?.bytes ?: throw ResponseStatusException(HttpStatus.NOT_FOUND)
   }

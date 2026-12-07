@@ -7,6 +7,8 @@ interface ThumbnailBookRepository {
 
   fun findSelectedByBookIdOrNull(bookId: String): ThumbnailBook?
 
+  fun findSelectedIdByBookIdOrNull(bookId: String): String?
+
   fun findAllByBookId(bookId: String): Collection<ThumbnailBook>
 
   fun findAllByBookIdAndType(
