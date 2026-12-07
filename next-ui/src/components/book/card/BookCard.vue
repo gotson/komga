@@ -9,7 +9,7 @@
     :fab-icon="canRead ? 'i-mdi:play' : undefined"
     :quick-action-icon="quickActionIcon"
     :quick-action-props="quickActionProps"
-    :menu-icon="menuIcon"
+    menu-icon="i-mdi:dots-vertical"
     :menu-props="menuProps"
     :card-to="linkTo"
     v-bind="propsLeft"
@@ -189,7 +189,6 @@ const quickActionProps = computed(() => ({
   id: `${id}_quick`,
   onmouseenter: () => (editMetadataActivator.value = `#${id}_quick`),
 }))
-const menuIcon = computed(() => (isAdmin.value ? 'i-mdi:dots-vertical' : undefined))
 const menuProps = computed(() => ({
   onmouseenter: (event: Event) => (menuActivator.value = event.currentTarget as Element),
 }))

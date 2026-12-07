@@ -7,7 +7,7 @@
     :top-right-icon="isRead ? 'i-mdi:check' : undefined"
     :quick-action-icon="quickActionIcon"
     :quick-action-props="quickActionProps"
-    :menu-icon="menuIcon"
+    menu-icon="i-mdi:dots-vertical"
     :menu-props="menuProps"
     v-bind="props"
     @selection="(val, event) => emit('selection', val, event)"
@@ -51,7 +51,6 @@ const quickActionIcon = computed(() => (isAdmin.value ? 'i-mdi:pencil' : undefin
 const quickActionProps = computed(() => ({
   onMouseenter: (event: Event) => (editMetadataActivator.value = event.currentTarget as Element),
 }))
-const menuIcon = computed(() => (isAdmin.value ? 'i-mdi:dots-vertical' : undefined))
 const menuProps = computed(() => ({
   onmouseenter: (event: Event) => (menuActivator.value = event.currentTarget as Element),
 }))
