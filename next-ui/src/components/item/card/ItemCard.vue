@@ -201,6 +201,7 @@ import { vOnLongPress } from '@vueuse/components'
 import { usePrimaryInput } from '@/composables/device'
 import { reactiveOmit, reactivePick } from '@vueuse/core'
 import type { RouteLocationObject } from '@/types/route'
+import { swallowNextContextMenu } from '@/functions/touch'
 
 const { isTouchPrimary } = usePrimaryInput()
 const router = useRouter()
@@ -306,7 +307,10 @@ function onCardClick(event: Event) {
 }
 
 function onCardLongPress() {
-  if (isTouchPrimary.value && !isPreSelect.value) emit('cardLongPress')
+  if (isTouchPrimary.value && !isPreSelect.value) {
+    swallowNextContextMenu()
+    emit('cardLongPress')
+  }
 }
 </script>
 
