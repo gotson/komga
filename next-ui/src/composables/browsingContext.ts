@@ -6,11 +6,14 @@ import {
   type SingleBrowsingContext,
 } from '@/functions/browsing-context'
 import { useRouteQuery } from '@vueuse/router'
+import { watchImmediate } from '@vueuse/core'
 
 /**
  * Provides access to the {@link:BrowsingContext} stack stored in the route query.
  */
-export function useBrowsingContextFromRouteQuery() {
+export function useBrowsingContextFromRouteQuery(
+  defaultContext?: MaybeRefOrGetter<BrowsingContext | undefined>,
+) {
   // Bind directly to the route query parameter as a string
   const rawContext = useRouteQuery(ContextQueryParam)
 
@@ -23,6 +26,14 @@ export function useBrowsingContextFromRouteQuery() {
       rawContext.value = formatBrowsingContext(newValue)
     },
   })
+
+  if (defaultContext !== undefined) {
+    watchImmediate([context, () => toValue(defaultContext)], ([current, fallback]) => {
+      if (!current && fallback !== undefined) {
+        context.value = fallback
+      }
+    })
+  }
 
   return {
     context,

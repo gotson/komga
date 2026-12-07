@@ -128,7 +128,11 @@ const readListId = computed(() => route.params.id)
 const filterContext = computed(() => ({ readlist_id: [readListId.value] }))
 provide(filterKeys.context, filterContext)
 
-const { context } = useBrowsingContextFromRouteQuery()
+const { context } = useBrowsingContextFromRouteQuery({
+  type: 'libraryView',
+  subType: 'readlists',
+  id: 'all',
+})
 provide(
   BrowsingContextKey,
   computed(() => pushBrowsingContext(context.value, { type: 'readList', id: readListId.value })),

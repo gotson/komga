@@ -164,17 +164,19 @@ const seriesId = computed(() => route.params.id)
 const filterContext = computed(() => ({ series_id: [seriesId.value] }))
 provide(filterKeys.context, filterContext)
 
-const { context } = useBrowsingContextFromRouteQuery()
-provide(
-  BrowsingContextKey,
-  computed(() => pushBrowsingContext(context.value, { type: 'series', id: seriesId.value })),
-)
-
 const {
   data: series,
   error,
   isPending,
 } = useQuery(() => seriesDetailQuery({ seriesId: seriesId.value }))
+
+const { context } = useBrowsingContextFromRouteQuery(() =>
+  series.value ? { type: 'libraryView', subType: 'series', id: series.value.libraryId } : undefined,
+)
+provide(
+  BrowsingContextKey,
+  computed(() => pushBrowsingContext(context.value, { type: 'series', id: seriesId.value })),
+)
 
 // books list
 const display = useDisplay()

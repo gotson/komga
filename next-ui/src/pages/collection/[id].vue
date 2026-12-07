@@ -145,7 +145,11 @@ const collectionId = computed(() => route.params.id)
 const filterContext = computed(() => ({ collection_id: [collectionId.value] }))
 provide(filterKeys.context, filterContext)
 
-const { context } = useBrowsingContextFromRouteQuery()
+const { context } = useBrowsingContextFromRouteQuery({
+  type: 'libraryView',
+  subType: 'collections',
+  id: 'all',
+})
 provide(
   BrowsingContextKey,
   computed(() =>
