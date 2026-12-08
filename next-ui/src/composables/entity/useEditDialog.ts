@@ -8,12 +8,7 @@ import EditSeries from '@/components/series/form/Edit.vue'
 import PrevNext from '@/components/item/form/PrevNext.vue'
 import { commonMessages } from '@/utils/i18n/common-messages'
 import { useUpdateBookMetadata } from '@/colada/books'
-import type {
-  BookDto,
-  BookMetadataUpdateDto,
-  SeriesDto,
-  SeriesMetadataDto,
-} from '@/generated/openapi'
+import type { BookDto, SeriesDto, SeriesMetadataDto } from '@/generated/openapi'
 import { useUpdateSeriesMetadata } from '@/colada/series'
 import { type OneShotAttributes, vOneShotAttributes } from '@/types/oneshot'
 import { createEntityUpdate, type EntityUpdate } from '@/types/entityUpdate'
@@ -22,7 +17,7 @@ import { getFirstBookInParent } from '@/functions/book-container'
 import { seriesMetadataToUpdateDto } from '@/functions/series'
 import { pick, pickSchemaKeys } from '@/functions/object'
 import { usePosterUpdate } from '@/composables/entity/usePosterUpdate'
-import { getParentSeries } from '@/functions/book'
+import { bookMetadataToUpdateDto, getParentSeries } from '@/functions/book'
 
 type SupportedEntity = BookDto | SeriesDto
 
@@ -218,10 +213,10 @@ export function useEditDialog() {
       }
 
       // update book
-      const updateDto = {
+      const updateDto = bookMetadataToUpdateDto({
         ...updatedData.entity.metadata,
         ...(updatedData.entity.oneshot ? { number: '1', numberSort: 1 } : {}),
-      } satisfies BookMetadataUpdateDto
+      })
 
       await mutateUpdateBookMetadata({ bookId: updatedData.entity.id, metadata: updateDto })
         .then(() => {
