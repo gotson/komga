@@ -315,8 +315,9 @@ class BookLifecycle(
     number: Int,
     convertTo: ImageType? = null,
     resizeTo: Int? = null,
+    // callers that already loaded the media pass it, so it isn't loaded twice per page
+    media: Media = mediaRepository.findById(book.id),
   ): TypedBytes {
-    val media = mediaRepository.findById(book.id)
     val pageContent = bookAnalyzer.getPageContent(BookWithMedia(book, media), number)
     val pageMediaType =
       if (media.profile == MediaProfile.PDF)

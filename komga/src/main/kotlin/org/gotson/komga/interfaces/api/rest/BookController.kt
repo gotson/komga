@@ -523,7 +523,7 @@ class BookController(
       contentRestrictionChecker.checkContentRestrictionBook(principal.user, book)
 
       try {
-        val pageContent = bookLifecycle.getBookPage(book, pageNumber, resizeTo = 300)
+        val pageContent = bookLifecycle.getBookPage(book, pageNumber, resizeTo = 300, media = media)
 
         ResponseEntity
           .ok()

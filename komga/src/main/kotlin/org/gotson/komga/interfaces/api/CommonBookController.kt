@@ -164,7 +164,7 @@ class CommonBookController(
             else -> throw ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid conversion format: $convertTo")
           }
 
-        val pageContent = bookLifecycle.getBookPage(book, pageNumber, convertFormat)
+        val pageContent = bookLifecycle.getBookPage(book, pageNumber, convertFormat, media = media)
 
         ResponseEntity
           .ok()
