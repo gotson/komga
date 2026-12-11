@@ -41,6 +41,7 @@ import org.springframework.data.domain.Pageable
 import org.springframework.stereotype.Service
 import org.springframework.transaction.support.TransactionTemplate
 import java.io.File
+import java.net.URL
 import java.net.URLDecoder
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -215,6 +216,11 @@ class BookLifecycle(
 
     return selected
   }
+
+  /**
+   * An ETag for the thumbnail [getThumbnailBytes] would return, without reading the image. See [thumbnailETag].
+   */
+  fun getThumbnailETag(bookId: String): String? = thumbnailBookRepository.findSelectedIdAndUrlByBookIdOrNull(bookId)?.let { (id, url) -> thumbnailETag(id, url) }
 
   fun getThumbnailBytes(
     bookId: String,
@@ -572,4 +578,19 @@ class BookLifecycle(
 
     softDeleteMany(listOf(book))
   }
+}
+
+/**
+ * A thumbnail's id changes whenever the thumbnail changes, so it can be used as an ETag.
+ * Sidecar images are read from disk on each request and can change before a scan refreshes the thumbnail,
+ * so the file's last modified time is added. Null when the file is gone: the normal path then runs the housekeeping.
+ */
+internal fun thumbnailETag(
+  id: String,
+  url: URL?,
+): String? {
+  if (url == null) return id
+  // a URL that can't be turned into a file also skips the early 304
+  val lastModified = runCatching { File(url.toURI()).lastModified() }.getOrDefault(0L)
+  return if (lastModified == 0L) null else "$id-$lastModified"
 }

@@ -88,6 +88,7 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestController
+import org.springframework.web.context.request.WebRequest
 import org.springframework.web.multipart.MultipartFile
 import org.springframework.web.server.ResponseStatusException
 import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody
@@ -476,8 +477,12 @@ class SeriesController(
   fun getSeriesThumbnail(
     @AuthenticationPrincipal principal: KomgaPrincipal,
     @PathVariable(name = "seriesId") seriesId: String,
-  ): ByteArray {
+    request: WebRequest,
+  ): ByteArray? {
     contentRestrictionChecker.checkContentRestrictionSeries(principal.user, seriesId)
+
+    // answer 304 before reading the image: the ETag changes whenever the thumbnail changes
+    if (seriesLifecycle.getThumbnailETag(seriesId, principal.user.id)?.let { request.checkNotModified(it) } == true) return null
 
     return seriesLifecycle.getThumbnailBytes(seriesId, principal.user.id)
       ?: throw ResponseStatusException(HttpStatus.NOT_FOUND)
