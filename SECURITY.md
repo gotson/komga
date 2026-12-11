@@ -20,15 +20,9 @@ Before submitting a report, please review our requirements:
 
 ## How to Report
 
-### Preferred Method: GitHub Private Vulnerability Reporting
+Preferred Method: Discord Private Message
 
-The easiest and safest way to report a vulnerability is directly through GitHub:
-
-1. Navigate to the [Komga Security Tab](https://github.com/gotson/komga/security).
-2. Click **Report a vulnerability**.
-3. Fill in the details of the issue and submit.
-
-This creates a private thread between you and the project maintainers.
+Github vulnerability reporting has been disabled due to spam.
 
 ## What to Include in Your Report
 
@@ -37,8 +31,3 @@ To help triage your submission, please provide:
 - **Description:** A detailed explanation of the issue and its potential impact.
 - **Proof-of-Concept:** Clear, step-by-step reproduction instructions or a practical PoC (e.g., sample payload, specific API call sequence).
 - **Environment:** Specific release version, installation type (Docker, Jar), and Java environment details.
-
-## Disclosure & Credit
-
-- **Fix & Release:** Validated vulnerabilities will be resolved in a private security branch prior to a patch release.
-- **Attribution:** Maintainers are happy to credit reporter contributions in release notes and published GitHub Security Advisories upon request.
