@@ -1,11 +1,14 @@
 package org.gotson.komga.domain.persistence
 
 import org.gotson.komga.domain.model.ThumbnailBook
+import java.net.URL
 
 interface ThumbnailBookRepository {
   fun findByIdOrNull(thumbnailId: String): ThumbnailBook?
 
   fun findSelectedByBookIdOrNull(bookId: String): ThumbnailBook?
+
+  fun findSelectedIdAndUrlByBookIdOrNull(bookId: String): Pair<String, URL?>?
 
   fun findAllByBookId(bookId: String): Collection<ThumbnailBook>
 
