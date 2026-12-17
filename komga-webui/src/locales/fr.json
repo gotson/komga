@@ -930,7 +930,8 @@
   "navigation": {
     "home": "Accueil",
     "libraries": "Bibliothèques",
-    "logout": "Déconnexion"
+    "logout": "Déconnexion",
+    "try_new_ui": "Essayer la nouvelle interface"
   },
   "no_libraries_pinned": {
     "subtitle": "Vous pouvez épingler un bibliothèque depuis le menu 3-points",
