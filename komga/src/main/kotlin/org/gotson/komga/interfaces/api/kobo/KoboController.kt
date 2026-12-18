@@ -7,6 +7,7 @@ import com.fasterxml.jackson.module.kotlin.readValue
 import com.fasterxml.jackson.module.kotlin.treeToValue
 import com.github.benmanes.caffeine.cache.Caffeine
 import io.github.oshai.kotlinlogging.KotlinLogging
+import jakarta.servlet.http.HttpServletRequest
 import org.apache.commons.io.IOUtils
 import org.apache.commons.lang3.RandomStringUtils
 import org.gotson.komga.domain.model.Book
@@ -656,7 +657,8 @@ class KoboController(
     @AuthenticationPrincipal principal: KomgaPrincipal,
     @PathVariable bookId: String,
     @RequestParam(required = false, name = "convert_kepub") convertToKepub: Boolean = false,
-  ): ResponseEntity<StreamingResponseBody> {
+    request: HttpServletRequest,
+  ): ResponseEntity<*> {
     if (convertToKepub) {
       bookRepository.findByIdOrNull(bookId)?.let { book ->
         contentRestrictionChecker.checkContentRestrictionBook(principal.user, book)
@@ -707,7 +709,7 @@ class KoboController(
         }
       } ?: throw ResponseStatusException(HttpStatus.NOT_FOUND)
     } else {
-      return commonBookController.getBookFileInternal(principal, bookId)
+      return commonBookController.getBookFileInternal(principal, bookId, request)
     }
   }
 

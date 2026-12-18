@@ -5,7 +5,6 @@ import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.security.SecurityRequirements
 import jakarta.servlet.http.HttpServletRequest
 import org.apache.commons.io.FilenameUtils
-import org.apache.commons.io.IOUtils
 import org.gotson.komga.domain.model.Book
 import org.gotson.komga.domain.model.BookWithMedia
 import org.gotson.komga.domain.model.EntryNotFoundException
@@ -30,6 +29,8 @@ import org.gotson.komga.infrastructure.web.getMediaTypeOrDefault
 import org.gotson.komga.interfaces.api.dto.MEDIATYPE_PROGRESSION_JSON_VALUE
 import org.gotson.komga.interfaces.api.persistence.BookDtoRepository
 import org.springframework.core.io.FileSystemResource
+import org.springframework.core.io.InputStreamResource
+import org.springframework.core.io.Resource
 import org.springframework.http.ContentDisposition
 import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpStatus
@@ -47,9 +48,7 @@ import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.context.request.ServletWebRequest
 import org.springframework.web.server.ResponseStatusException
-import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody
 import java.io.FileNotFoundException
-import java.io.OutputStream
 import java.nio.charset.StandardCharsets
 import java.nio.file.NoSuchFileException
 import kotlin.io.path.name
@@ -331,25 +330,25 @@ class CommonBookController(
   fun downloadBookFile(
     @AuthenticationPrincipal principal: KomgaPrincipal,
     @PathVariable bookId: String,
-  ): ResponseEntity<StreamingResponseBody> = getBookFileInternal(principal, bookId)
+    request: HttpServletRequest,
+  ): ResponseEntity<Resource> = getBookFileInternal(principal, bookId, request)
 
   fun getBookFileInternal(
     principal: KomgaPrincipal,
     bookId: String,
-  ): ResponseEntity<StreamingResponseBody> =
+    request: HttpServletRequest,
+  ): ResponseEntity<Resource> =
     bookRepository.findByIdOrNull(bookId)?.let { book ->
       contentRestrictionChecker.checkContentRestrictionBook(principal.user, book)
       try {
         val media = mediaRepository.findById(book.id)
         with(FileSystemResource(book.path)) {
           if (!exists()) throw FileNotFoundException(path)
-          val stream =
-            StreamingResponseBody { os: OutputStream ->
-              this.inputStream.use {
-                IOUtils.copyLarge(it, os, ByteArray(8192))
-                os.close()
-              }
-            }
+          val lastModified = lastModified()
+          // Spring answers Range requests for a FileSystemResource, but ignores If-Range.
+          // When If-Range doesn't match, send the whole file: an InputStreamResource is never split into ranges.
+          // It opens the file lazily, so a 304 answer leaves no open handle.
+          val body = if (ifRangeMatches(request, lastModified)) this else InputStreamResource { inputStream }
           ResponseEntity
             .ok()
             .headers(
@@ -361,14 +360,28 @@ class CommonBookController(
                     .build()
               },
             ).contentType(getMediaTypeOrDefault(media.mediaType))
-            .contentLength(this.contentLength())
-            .body(stream)
+            .lastModified(lastModified)
+            .apply { if (body is InputStreamResource) contentLength(this@with.contentLength()) }
+            .body(body)
         }
       } catch (ex: FileNotFoundException) {
         logger.warn(ex) { "File not found: $book" }
         throw ResponseStatusException(HttpStatus.NOT_FOUND, "File not found, it may have moved")
       }
     } ?: throw ResponseStatusException(HttpStatus.NOT_FOUND)
+
+  /**
+   * True when the request has no If-Range header, or when it holds the file's Last-Modified date.
+   * This endpoint sends no ETag, so an entity tag never matches.
+   */
+  private fun ifRangeMatches(
+    request: HttpServletRequest,
+    lastModified: Long,
+  ): Boolean {
+    if (request.getHeader(HttpHeaders.IF_RANGE) == null) return true
+    val ifRangeDate = runCatching { request.getDateHeader(HttpHeaders.IF_RANGE) }.getOrDefault(-1L)
+    return ifRangeDate != -1L && ifRangeDate / 1000 == lastModified / 1000
+  }
 
   @Operation(summary = "Get book progression", description = "The Progression API is a proposed standard for OPDS 2 and Readium. It is used by the Epub Reader.", tags = [OpenApiConfiguration.TagNames.BOOK_WEBPUB])
   @GetMapping(
