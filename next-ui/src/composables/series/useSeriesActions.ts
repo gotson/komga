@@ -87,15 +87,16 @@ export function useSeriesActions(
   }
 
   async function removeSeriesDownloads() {
+    const bookIds = seriesDownloads.value.map((record) => record.bookId)
+    // Close the menu first: purging a long series takes a while.
+    callback(ActionName.RemoveDownload)
     try {
-      const bookIds = seriesDownloads.value.map((record) => record.bookId)
-      for (const bookId of bookIds) await offline.removeDownload(bookId)
+      await offline.removeDownloads(bookIds)
     } catch (error) {
       messagesStore.messages.push(
         error instanceof Error ? error.message : commonMessages.networkError,
       )
     }
-    callback(ActionName.RemoveDownload)
   }
 
   const offlineActions = computed<Action<ActionName>[]>(() => {

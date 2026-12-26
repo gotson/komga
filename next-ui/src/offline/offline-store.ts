@@ -44,7 +44,7 @@ import {
   isOwnOfflineBookCache,
   offlineGetMany,
   writeDownload,
-  deleteDownload,
+  deleteDownloads,
   splitInlineDownloadManifests,
   downloadPagesKey,
   downloadRemotePagesKey,
@@ -125,6 +125,7 @@ export const useOfflineLibraryStore = defineStore('offline-library', () => {
 
   const activeJobs = new Map<string, AbortController>()
   const cancelledJobs = new Set<string>()
+  const staleBookCaches = new Set<string>()
   const notifiedProgress = new Map<string, number>()
   const persistedProgressAt = new Map<string, number>()
   const syncedProgressAt = new Map<string, number>()
@@ -258,11 +259,18 @@ export const useOfflineLibraryStore = defineStore('offline-library', () => {
     if (!isBrowser() || !('caches' in window)) return
     const active = new Set(downloads.value.map((x) => x.cacheName).filter((x): x is string => !!x))
     const names = await caches.keys()
-    await Promise.all(
-      names
-        .filter((name) => isOwnOfflineBookCache(name) && !active.has(name))
-        .map((name) => caches.delete(name)),
-    )
+    await purgeBookCaches(names.filter((name) => isOwnOfflineBookCache(name) && !active.has(name)))
+  }
+
+  /** One at a time: parallel deletes are no faster and stall every other cache read. */
+  async function purgeBookCaches(names: string[]): Promise<void> {
+    names.forEach((name) => staleBookCaches.add(name))
+    for (const name of names) {
+      // A new download of the same revision may have reclaimed the name.
+      if (!staleBookCaches.delete(name)) continue
+      // Whatever fails or is interrupted is an orphan, purged on next startup.
+      await caches.delete(name).catch(() => undefined)
+    }
   }
 
   async function recoverInterruptedDownloads(): Promise<void> {
@@ -845,6 +853,7 @@ export const useOfflineLibraryStore = defineStore('offline-library', () => {
     assertOfflineAccount(accountToken)
 
     const stagingCacheName = cacheNameFor(bookId, revision)
+    staleBookCaches.delete(stagingCacheName)
     await caches.delete(stagingCacheName)
     assertOfflineAccount(accountToken)
 
@@ -874,6 +883,8 @@ export const useOfflineLibraryStore = defineStore('offline-library', () => {
           queuedAt: existing.queuedAt,
         }
     delete record.error
+    // Writing after a removal would bring the removed record back.
+    controller.signal.throwIfAborted()
     await updateDownload(record)
     assertOfflineAccount(accountToken)
 
@@ -918,6 +929,7 @@ export const useOfflineLibraryStore = defineStore('offline-library', () => {
             record.bytes += await sizePromise
             assertOfflineAccount(accountToken)
 
+            controller.signal.throwIfAborted()
             record.completedPages += 1
             // Notification check rides on the reactive sync points only: the
             // per-page filter+summarize would otherwise run hundreds of times
@@ -964,6 +976,7 @@ export const useOfflineLibraryStore = defineStore('offline-library', () => {
       await Promise.all([cacheBook(book), cacheSeriesItem(series), cachePages(bookId, pages)])
       assertOfflineAccount(accountToken)
 
+      controller.signal.throwIfAborted()
       await updateDownload(record, { pages, remotePages: null })
       assertOfflineAccount(accountToken)
 
@@ -1034,7 +1047,10 @@ export const useOfflineLibraryStore = defineStore('offline-library', () => {
               }
             })
             .finally(() => {
-              if (activeJobs.get(next.bookId) === controller) activeJobs.delete(next.bookId)
+              if (activeJobs.get(next.bookId) === controller) {
+                activeJobs.delete(next.bookId)
+                cancelledJobs.delete(next.bookId)
+              }
               processQueue()
             })
         }
@@ -1132,17 +1148,26 @@ export const useOfflineLibraryStore = defineStore('offline-library', () => {
     processQueue()
   }
 
-  async function removeDownload(bookId: string): Promise<void> {
+  /** Books leave the list right away; resolves once their pages are purged too. */
+  async function removeDownloads(bookIds: string[]): Promise<void> {
     await ready
-    const record = getDownload(bookId)
-    if (activeJobs.has(bookId)) cancelledJobs.add(bookId)
-    activeJobs.get(bookId)?.abort()
-    if (record?.cacheName && isBrowser() && 'caches' in window)
-      await caches.delete(record.cacheName)
-    await deleteDownload(bookId)
-    downloads.value = downloads.value.filter((x) => x.bookId !== bookId)
-    notifyServiceWorker(bookId)
+    const removed = new Set(bookIds)
+    const cacheNames: string[] = []
+    for (const record of downloads.value) {
+      if (!removed.has(record.bookId)) continue
+      if (record.cacheName) cacheNames.push(record.cacheName)
+      // Keeps the queue from starting this book before its record is gone.
+      if (record.status === 'queued') record.status = 'paused'
+    }
+    for (const bookId of removed) {
+      if (activeJobs.has(bookId)) cancelledJobs.add(bookId)
+      activeJobs.get(bookId)?.abort()
+    }
+    await deleteDownloads(bookIds)
+    downloads.value = downloads.value.filter((x) => !removed.has(x.bookId))
+    bookIds.forEach((bookId) => notifyServiceWorker(bookId))
     // Metadata deliberately remains. Removing a download removes only media.
+    if (isBrowser() && 'caches' in window) await purgeBookCaches(cacheNames)
   }
 
   async function handleCompletedDownload(bookId: string): Promise<void> {
@@ -1169,7 +1194,7 @@ export const useOfflineLibraryStore = defineStore('offline-library', () => {
         next = siblings.slice(index + 1).find((book) => !isDownloaded(book.id))
       }
     }
-    if (preferences.value.removeRead) await removeDownload(bookId)
+    if (preferences.value.removeRead) await removeDownloads([bookId])
     if (preferences.value.autoDownloadNext && next) {
       if (online.value && !offlineMode.value)
         await downloadBook(next.id, true, completed.book.seriesId)
@@ -1377,7 +1402,7 @@ export const useOfflineLibraryStore = defineStore('offline-library', () => {
     downloadBooks,
     pauseDownload,
     resumeDownload,
-    removeDownload,
+    removeDownloads,
     updateReadProgress,
     readerOpened,
     readerClosed,

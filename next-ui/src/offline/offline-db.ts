@@ -265,12 +265,14 @@ export async function writeDownload(
   await transactionDone(tx)
 }
 
-export async function deleteDownload(bookId: string): Promise<void> {
+export async function deleteDownloads(bookIds: string[]): Promise<void> {
   const db = await openOfflineDatabase()
   const tx = db.transaction([OFFLINE_STORES.downloads, OFFLINE_STORES.settings], 'readwrite')
-  tx.objectStore(OFFLINE_STORES.downloads).delete(bookId)
-  tx.objectStore(OFFLINE_STORES.settings).delete(downloadPagesKey(bookId))
-  tx.objectStore(OFFLINE_STORES.settings).delete(downloadRemotePagesKey(bookId))
+  for (const bookId of bookIds) {
+    tx.objectStore(OFFLINE_STORES.downloads).delete(bookId)
+    tx.objectStore(OFFLINE_STORES.settings).delete(downloadPagesKey(bookId))
+    tx.objectStore(OFFLINE_STORES.settings).delete(downloadRemotePagesKey(bookId))
+  }
   await transactionDone(tx)
 }
 

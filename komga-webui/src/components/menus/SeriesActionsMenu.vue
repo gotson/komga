@@ -213,7 +213,7 @@ export default Vue.extend({
       const bookIds = this.$offline.state.downloads
         .filter(record => record.book?.seriesId === this.series.id)
         .map(record => record.bookId)
-      for (const bookId of bookIds) await this.$offline.removeDownload(bookId)
+      await this.$offline.removeDownloads(bookIds)
     },
     async markRead() {
       await this.$komgaSeries.markAsRead(this.series.id)

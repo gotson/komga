@@ -18,7 +18,7 @@ import {
   isOwnOfflineBookCache,
   offlineCount,
   writeDownload,
-  deleteDownload,
+  deleteDownloads,
   splitInlineDownloadManifests,
   downloadPagesKey,
   downloadRemotePagesKey,
@@ -273,6 +273,7 @@ export default class OfflineLibraryService {
   private ready: Promise<void>
   private activeJobs = new Map<string, AbortController>()
   private cancelledJobs = new Set<string>()
+  private staleBookCaches = new Set<string>()
   private processingQueue = false
   private switchingAccount = false
   private notifiedProgress = new Map<string, number>()
@@ -398,9 +399,18 @@ export default class OfflineLibraryService {
     if (!('caches' in window)) return
     const active = new Set(this.state.downloads.map(x => x.cacheName).filter((x): x is string => !!x))
     const names = await caches.keys()
-    await Promise.all(names
-      .filter(name => isOwnOfflineBookCache(name) && !active.has(name))
-      .map(name => caches.delete(name)))
+    await this.purgeBookCaches(names.filter(name => isOwnOfflineBookCache(name) && !active.has(name)))
+  }
+
+  /** One at a time: parallel deletes are no faster and stall every other cache read. */
+  private async purgeBookCaches(names: string[]): Promise<void> {
+    names.forEach(name => this.staleBookCaches.add(name))
+    for (const name of names) {
+      // A new download of the same revision may have reclaimed the name.
+      if (!this.staleBookCaches.delete(name)) continue
+      // Whatever fails or is interrupted is an orphan, purged on next startup.
+      await caches.delete(name).catch(() => undefined)
+    }
   }
 
   async cacheBook(book: BookDto): Promise<void> {
@@ -667,6 +677,7 @@ export default class OfflineLibraryService {
 
     const series = seriesResponse.data as SeriesDto
     const stagingCacheName = this.cacheName(bookId, revision)
+    this.staleBookCaches.delete(stagingCacheName)
     await caches.delete(stagingCacheName)
     assertOfflineAccount(accountToken)
 
@@ -696,6 +707,8 @@ export default class OfflineLibraryService {
         queuedAt: existing.queuedAt,
       }
     delete record.error
+    // Writing after a removal would bring the removed record back.
+    controller.signal.throwIfAborted()
     await this.updateDownload(record)
     assertOfflineAccount(accountToken)
 
@@ -721,6 +734,7 @@ export default class OfflineLibraryService {
           record.bytes += await sizePromise
           assertOfflineAccount(accountToken)
 
+          controller.signal.throwIfAborted()
           record.completedPages += 1
           await this.persistDownloadProgress(record)
           assertOfflineAccount(accountToken)
@@ -765,6 +779,7 @@ export default class OfflineLibraryService {
       ])
       assertOfflineAccount(accountToken)
 
+      controller.signal.throwIfAborted()
       await this.updateDownload(record, {pages, remotePages: null})
       assertOfflineAccount(accountToken)
 
@@ -856,7 +871,10 @@ export default class OfflineLibraryService {
               }
             })
             .finally(() => {
-              if (this.activeJobs.get(next.bookId) === controller) this.activeJobs.delete(next.bookId)
+              if (this.activeJobs.get(next.bookId) === controller) {
+                this.activeJobs.delete(next.bookId)
+                this.cancelledJobs.delete(next.bookId)
+              }
               this.processQueue()
             })
         }
@@ -969,16 +987,26 @@ export default class OfflineLibraryService {
     await this.updateDownload(record)
   }
 
-  async removeDownload(bookId: string): Promise<void> {
+  /** Books leave the list right away; resolves once their pages are purged too. */
+  async removeDownloads(bookIds: string[]): Promise<void> {
     await this.ready
-    const record = this.getDownload(bookId)
-    if (this.activeJobs.has(bookId)) this.cancelledJobs.add(bookId)
-    this.activeJobs.get(bookId)?.abort()
-    if (record?.cacheName) await caches.delete(record.cacheName)
-    await deleteDownload(bookId)
-    this.state.downloads = this.state.downloads.filter(x => x.bookId !== bookId)
-    this.notifyServiceWorker(bookId)
+    const removed = new Set(bookIds)
+    const cacheNames: string[] = []
+    for (const record of this.state.downloads) {
+      if (!removed.has(record.bookId)) continue
+      if (record.cacheName) cacheNames.push(record.cacheName)
+      // Keeps the queue from starting this book before its record is gone.
+      if (record.status === 'queued') record.status = 'paused'
+    }
+    bookIds.forEach(bookId => {
+      if (this.activeJobs.has(bookId)) this.cancelledJobs.add(bookId)
+      this.activeJobs.get(bookId)?.abort()
+    })
+    await deleteDownloads(bookIds)
+    this.state.downloads = this.state.downloads.filter(x => !removed.has(x.bookId))
+    bookIds.forEach(bookId => this.notifyServiceWorker(bookId))
     // Metadata deliberately remains. Removing a download removes only media.
+    await this.purgeBookCaches(cacheNames)
   }
 
   async updateReadProgress(bookId: string, progress: ReadProgressUpdateDto): Promise<void> {
@@ -1050,7 +1078,7 @@ export default class OfflineLibraryService {
         next = siblings.slice(index + 1).find(book => !this.isDownloaded(book.id))
       }
     }
-    if (preferences.removeRead) await this.removeDownload(bookId)
+    if (preferences.removeRead) await this.removeDownloads([bookId])
     if (preferences.autoDownloadNext && next) {
       if (this.state.online && !this.state.offlineMode) await this.downloadBook(next.id, true, completed.book.seriesId)
       else await this.queueBook(next, true, completed.book.seriesId)
