@@ -953,7 +953,7 @@ async function confirmRemove() {
   const removals = [...pendingRemoval.value]
   pendingRemoval.value = []
   confirmingRemoval.value = false
-  await Promise.all(removals.map((item) => offline.removeDownload(item.bookId)))
+  await offline.removeDownloads(removals.map((item) => item.bookId))
   await refreshStorage()
 }
 

@@ -653,13 +653,10 @@ try {
     assert.deepEqual(await legacyStore('inline'), { inline: false, split: 2 })
     await page.reload()
     await page.getByText('Books saved on this device for offline reading').waitFor()
-    await waitFor(
-      async () => {
-        const state = await legacyStore('read')
-        return !state.inline && state.split === 2
-      },
-      'Legacy inline page manifest was not migrated',
-    )
+    await waitFor(async () => {
+      const state = await legacyStore('read')
+      return !state.inline && state.split === 2
+    }, 'Legacy inline page manifest was not migrated')
     await page.goto(base + '/book/offline-book')
     await page.getByText(book.metadata.title, { exact: true }).first().waitFor()
     await page.goto(base + '/book/catalog-199')
@@ -1238,6 +1235,96 @@ try {
     await context.setOffline(false)
     await page.close()
   })
+  for (const [ui, path, subtitle] of [
+    ['next', '/downloads', 'Books saved on this device for offline reading'],
+    ['classic', '/classic/downloads', 'Books stored locally on this device'],
+  ]) {
+    await test(`${ui}: removing many downloads clears the list before purging pages`, async () => {
+      const page = await context.newPage()
+      await page.goto(base + path)
+      await page.getByText(subtitle).waitFor()
+      const result = await page.evaluate(
+        async ({ ui, book }) => {
+          const app = document.querySelector('#app')
+          const store =
+            ui === 'next'
+              ? app.__vue_app__.config.globalProperties.$pinia._s.get('offline-library')
+              : app.__vue__.$offline
+          await store.whenReady()
+          const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+          const until = async (predicate, message) => {
+            const end = Date.now() + 30000
+            while (!predicate()) {
+              if (Date.now() > end) throw new Error(message)
+              await sleep(10)
+            }
+          }
+          const ids = (kind, count) => Array.from({ length: count }, (_, i) => `${ui}-${kind}-${i}`)
+          const queue = (bookIds) =>
+            store.downloadBooks(
+              bookIds.map((id) => ({ ...book, id })),
+              'bulk',
+            )
+          const statusOf = (id) => store.getDownload(id)?.status
+
+          const saved = ids('saved', 20)
+          await queue(saved)
+          await until(() => saved.every((id) => statusOf(id) === 'downloaded'), 'Not downloaded')
+          const cacheNames = saved.map((id) => store.getDownload(id).cacheName)
+
+          // Simulate slow device storage.
+          let deletes = 0
+          const originalDelete = caches.delete.bind(caches)
+          caches.delete = async (name) => {
+            await sleep(200)
+            deletes += 1
+            return originalDelete(name)
+          }
+          const purged = store.removeDownloads(saved)
+          await until(() => !saved.some((id) => store.getDownload(id)), 'List was not cleared')
+          const deletesWhenCleared = deletes
+
+          // A book downloaded again while the purge runs must keep its new pages.
+          const again = saved[saved.length - 1]
+          await queue([again])
+          await purged
+          await until(() => statusOf(again) === 'downloaded', 'Not downloaded again')
+          const left = (await caches.keys()).filter((name) => cacheNames.includes(name))
+          const pagesKept = (await (await caches.open(cacheNames.at(-1))).keys()).filter((r) =>
+            r.url.includes('/pages/'),
+          ).length
+          await store.removeDownloads([again])
+
+          // Books still queued or downloading must not come back.
+          const active = ids('active', 20)
+          await queue(active)
+          await until(() => active.some((id) => statusOf(id) === 'downloading'), 'Not started')
+          await store.removeDownloads(active)
+          await sleep(1500)
+          const db = await new Promise((resolve) => {
+            const request = indexedDB.open('komga-offline')
+            request.onsuccess = () => resolve(request.result)
+          })
+          const keys = await new Promise((resolve) => {
+            const request = db.transaction('downloads').objectStore('downloads').getAllKeys()
+            request.onsuccess = () => resolve(request.result)
+          })
+          db.close()
+          return {
+            deletesWhenCleared,
+            left: left.length,
+            pagesKept,
+            revived: [...saved, ...active].filter(
+              (id) => keys.includes(id) || store.getDownload(id),
+            ),
+          }
+        },
+        { ui, book },
+      )
+      assert.deepEqual(result, { deletesWhenCleared: 0, left: 1, pagesKept: 2, revived: [] })
+      await page.close()
+    })
+  }
   await test('a delayed catalog response cannot populate the next account', async () => {
     const page = await context.newPage()
     await page.goto(base + '/downloads')

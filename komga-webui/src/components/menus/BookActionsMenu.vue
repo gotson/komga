@@ -193,7 +193,7 @@ export default Vue.extend({
     },
     async removeOffline() {
       this.menuState = false
-      await this.$offline.removeDownload(this.book.id)
+      await this.$offline.removeDownloads([this.book.id])
     },
     promptDeleteBook() {
       this.$store.dispatch('dialogDeleteBook', this.book)

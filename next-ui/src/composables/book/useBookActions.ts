@@ -87,7 +87,7 @@ export function useBookActions(
 
   async function removeDownload() {
     try {
-      await offline.removeDownload(toValue(book).id)
+      await offline.removeDownloads([toValue(book).id])
     } catch (error) {
       messagesStore.messages.push(
         error instanceof Error ? error.message : commonMessages.networkError,

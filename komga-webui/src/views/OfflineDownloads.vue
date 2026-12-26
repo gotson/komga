@@ -348,7 +348,7 @@ export default Vue.extend({
     async confirmRemove() {
       const removals = [...this.pendingRemoval]
       this.pendingRemoval = []
-      await Promise.all(removals.map(item => this.$offline.removeDownload(item.bookId)))
+      await this.$offline.removeDownloads(removals.map(item => item.bookId))
       await this.refreshStorage()
     },
     async retry(bookId: string) {
