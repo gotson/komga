@@ -27,9 +27,9 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     VueRouter({
       dts: 'src/route-map.d.ts',
-      importMode: (file) => file.endsWith('/error.vue') ? 'sync' : 'async',
+      importMode: (file) => (file.endsWith('/error.vue') ? 'sync' : 'async'),
     }),
-    Layouts({ importMode: (name) => name === 'single' ? 'sync' : 'async' }),
+    Layouts({ importMode: (name) => (name === 'single' ? 'sync' : 'async') }),
     AutoImport({
       imports: ['vue', VueRouterAutoImports, unheadVueComposablesImports],
       dts: 'src/auto-imports.d.ts',
@@ -86,7 +86,10 @@ export default defineConfig(({ mode }) => ({
       dts: true,
     }),
     UnoCSS(),
-    DevTools(),
+    DevTools({
+      // @ts-expect-error don't care about mcp
+      mcp: false,
+    }),
     PiniaColadaDevtools(),
   ],
   define: { 'process.env': {} },
@@ -133,6 +136,15 @@ export default defineConfig(({ mode }) => ({
     projects: [
       {
         extends: true,
+        resolve: {
+          alias: [
+            {
+              // Vitest can pass Vite's wrapped Vuetify style URL back to the resolver.
+              find: /^\/@id\/(virtual:plugin-vuetify:)/,
+              replacement: '$1',
+            },
+          ],
+        },
         test: {
           name: 'unit',
           environment: 'happy-dom',

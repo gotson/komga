@@ -74,6 +74,8 @@
             :model-value="progressPercent"
             color="primary"
             height="10"
+            :rounded="false"
+            :stop-indicator="false"
             class="position-absolute bottom-0"
             style="top: unset"
           />
@@ -220,6 +222,7 @@ import { usePrimaryInput } from '@/composables/device'
 import { reactiveOmit, reactivePick } from '@vueuse/core'
 import type { RouteLocationObject } from '@/types/route'
 import { useIntl } from 'vue-intl'
+import { swallowNextContextMenu } from '@/functions/touch'
 
 const { isTouchPrimary } = usePrimaryInput()
 const router = useRouter()
@@ -352,7 +355,10 @@ function onCardClick(event: Event) {
 }
 
 function onCardLongPress() {
-  if (isTouchPrimary.value && !isPreSelect.value) emit('cardLongPress')
+  if (isTouchPrimary.value && !isPreSelect.value) {
+    swallowNextContextMenu()
+    emit('cardLongPress')
+  }
 }
 </script>
 

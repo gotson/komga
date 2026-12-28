@@ -7,7 +7,7 @@
     :fab-icon="hasRole('PAGE_STREAMING') ? 'i-mdi:play' : undefined"
     :quick-action-icon="quickActionIcon"
     :quick-action-props="quickActionProps"
-    :menu-icon="menuIcon"
+    menu-icon="i-mdi:dots-vertical"
     :menu-props="menuProps"
     :card-to="linkTo"
     v-bind="props"
@@ -86,9 +86,6 @@ const quickActionProps = computed(() => ({
   id: `${id}_quick`,
   onmouseenter: () => (editActivator.value = `#${id}_quick`),
 }))
-const menuIcon = computed(() =>
-  isAdmin.value || hasRole('FILE_DOWNLOAD') ? 'i-mdi:dots-vertical' : undefined,
-)
 const menuProps = computed(() => ({
   onmouseenter: (event: Event) => (menuActivator.value = event.currentTarget as Element),
 }))

@@ -46,9 +46,10 @@
     </v-app-bar-title>
 
     <template #append>
-      <TaskIndicator />
-      <LocaleSelector />
-      <ThemeSelector />
+      <div class="d-flex align-center ga-2 pe-2">
+        <TaskIndicator v-if="isAdmin" />
+        <UserMenu />
+      </div>
     </template>
   </v-app-bar>
 </template>
@@ -58,12 +59,14 @@ import { useAppStore } from '@/stores/app'
 import { useAnnouncements } from '@/colada/announcements'
 import { useIntl } from 'vue-intl'
 import { useDisplay } from 'vuetify'
+import { useCurrentUser } from '@/colada/users'
 
 const intl = useIntl()
 const display = useDisplay()
 
 const appStore = useAppStore()
 const { unreadCount } = useAnnouncements()
+const { isAdmin } = useCurrentUser()
 
 const expandMessage = intl.formatMessage({
   description: 'Sidebar button: tooltip expand',

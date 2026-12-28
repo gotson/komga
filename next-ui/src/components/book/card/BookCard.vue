@@ -10,7 +10,7 @@
     :fab-icon="canRead ? 'i-mdi:play' : undefined"
     :quick-action-icon="quickActionIcon"
     :quick-action-props="quickActionProps"
-    :menu-icon="menuIcon"
+    menu-icon="i-mdi:dots-vertical"
     :menu-props="menuProps"
     :card-to="linkTo"
     v-bind="propsLeft"
@@ -34,7 +34,6 @@ import type { ItemCardEmits, ItemCardLine, ItemCardProps, ItemCardTitle } from '
 import { useCurrentUser } from '@/colada/users'
 import { MediaStatus, mediaStatusMessages } from '@/types/MediaStatus'
 import { useBookReadProgress } from '@/composables/book/useBookReadProgress'
-import { useEditBookMetadataDialog } from '@/composables/book/useEditBookMetadataDialog'
 import { useBook } from '@/composables/book/useBook'
 import { bookReaderUrl } from '@/api/links'
 import type { BookDto } from '@/generated/openapi'
@@ -45,6 +44,7 @@ import type { RouteLocationObject } from '@/types/route'
 import type { SortKeysBook } from '@/types/sort'
 import { commonMessages } from '@/utils/i18n/common-messages'
 import { getFileSize } from '@/functions/filesize'
+import { useEditDialog } from '@/composables/entity/useEditDialog'
 
 const intl = useIntl()
 const cacheStore = useImageCacheStore()
@@ -200,7 +200,6 @@ const quickActionProps = computed(() => ({
   id: `${id}_quick`,
   onmouseenter: () => (editMetadataActivator.value = `#${id}_quick`),
 }))
-const menuIcon = computed(() => (isAdmin.value ? 'i-mdi:dots-vertical' : undefined))
 const menuProps = computed(() => ({
   onmouseenter: (event: Event) => (menuActivator.value = event.currentTarget as Element),
 }))
@@ -209,10 +208,10 @@ const {
   prepareDialog: prepareEditBookMetadataDialog,
   showDialog: showEditBookMetadataDialog,
   activator: editMetadataActivator,
-} = useEditBookMetadataDialog()
+} = useEditDialog()
 
 function showEditMetadataDialog() {
-  prepareEditBookMetadataDialog(book.value)
+  void prepareEditBookMetadataDialog([book.value])
   showEditBookMetadataDialog()
 }
 

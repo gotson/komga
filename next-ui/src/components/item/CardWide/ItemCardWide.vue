@@ -72,6 +72,8 @@
                 :model-value="progressPercent"
                 color="primary"
                 height="10"
+                :rounded="false"
+                :stop-indicator="false"
                 class="position-absolute bottom-0"
                 style="top: unset"
               />
@@ -126,12 +128,16 @@ import type { ItemCardEmits, ItemCardProps } from '@/types/ItemCard'
 import { vOnLongPress } from '@vueuse/components'
 import { usePrimaryInput } from '@/composables/device'
 import { useDisplay } from 'vuetify'
+import { swallowNextContextMenu } from '@/functions/touch'
 
 const display = useDisplay()
 const { isTouchPrimary } = usePrimaryInput()
 
 function onCardLongPress() {
-  if (isTouchPrimary.value) emit('cardLongPress')
+  if (isTouchPrimary.value && !isPreSelect.value) {
+    swallowNextContextMenu()
+    emit('cardLongPress')
+  }
 }
 
 const {

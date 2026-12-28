@@ -73,8 +73,20 @@ export function clearAll() {
   // cancel everything in-flight
   queryCache.cancelQueries()
 
-  // drop all entries from the cache
-  queryCache.getEntries().forEach((entry) => queryCache.remove(entry))
+  // remove inactive entries
+  queryCache.getEntries({ active: false }).forEach((entry) => {
+    queryCache.remove(entry)
+  })
+
+  // reset active entries in place without detaching observers
+  queryCache.getEntries({ active: true }).forEach((entry) => {
+    queryCache.setEntryState(entry, {
+      status: 'pending',
+      data: undefined,
+      error: null,
+    })
+    queryCache.invalidate(entry)
+  })
 }
 
 export function clearBook(bookId: string) {
@@ -106,6 +118,7 @@ export function clearAllReadLists() {
 export function clearReadList(readListId: string) {
   void entityChanged(QUERY_KEYS_READLIST.root, readListId)
   void entitiesChanged(QUERY_KEYS_READLIST.byBook())
+  clearAllBooks()
 }
 
 export function clearAllCollections() {
@@ -115,6 +128,7 @@ export function clearAllCollections() {
 export function clearCollection(collectionId: string) {
   void entityChanged(QUERY_KEYS_COLLECTIONS.root, collectionId)
   void entitiesChanged(QUERY_KEYS_COLLECTIONS.bySeries())
+  clearAllSeries()
 }
 
 export function clearThumbnailBook(bookId: string) {

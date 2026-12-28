@@ -13,16 +13,17 @@ import {
 } from '@/colada/series'
 import { useCurrentUser } from '@/colada/users'
 import SeriesDeletionWarning from '@/components/series/DeletionWarning.vue'
-import { useEditSeriesMetadataDialog } from '@/composables/series/useEditSeriesMetadataDialog'
 import { seriesFileUrl } from '@/api/files'
 import { type Action, actionDetails, ActionName } from '@/types/action/action'
 import { useBooks } from '@/composables/book/useBooks'
 import { useSeries } from '@/composables/series/useSeries'
-import type { SeriesDto } from '@/generated/openapi'
+import { komgaGetBooks, type SeriesDto } from '@/generated/openapi'
 import { useAddToReadListDialog } from '@/composables/book/useAddToReadListDialog'
 import { useAddToCollectionDialog } from '@/composables/series/useAddToCollectionDialog'
+import { useRemoveFromCollection } from '@/composables/series/useRemoveFromCollection'
+import { BrowsingContextKey, popBrowsingContext } from '@/functions/browsing-context'
+import { useEditDialog } from '@/composables/entity/useEditDialog'
 import { useOfflineLibraryStore } from '@/offline'
-import { komgaGetBooks } from '@/generated/openapi'
 
 export function useSeriesActions(
   series: MaybeRefOrGetter<SeriesDto>,
@@ -30,12 +31,19 @@ export function useSeriesActions(
 ) {
   const { isAdmin, hasRole } = useCurrentUser()
   const intl = useIntl()
-  const router = useRouter()
   const { confirm: dialogConfirm } = storeToRefs(useDialogsStore())
   const messagesStore = useMessagesStore()
   const display = useDisplay()
+  const router = useRouter()
   const { readFirstBook } = useBooks(series)
   const { canRead, inProgress } = useSeries(series)
+
+  // browsing context
+  const context = inject(BrowsingContextKey, undefined)
+  const contextCollectionId = computed(() => {
+    const top = popBrowsingContext(toValue(context))?.top
+    if (top?.type === 'collection') return top.id
+  })
 
   const offline = useOfflineLibraryStore()
   void offline.whenReady()
@@ -206,6 +214,19 @@ export function useSeriesActions(
             },
           ]
         : []),
+      ...(isAdmin.value && !!contextCollectionId.value
+        ? [
+            {
+              title: intl.formatMessage(actionDetails[ActionName.RemoveFromCollection].message),
+              action: ActionName.RemoveFromCollection,
+              onMouseenter: (event: Event) =>
+                (removeFromCollectionActivator.value = event.currentTarget as Element),
+              onClick: () => {
+                removeFromCollection(() => callback(ActionName.RemoveFromCollection))
+              },
+            },
+          ]
+        : []),
       ...(isAdmin.value
         ? [
             {
@@ -258,13 +279,13 @@ export function useSeriesActions(
       ...(isAdmin.value
         ? [
             {
-              title: intl.formatMessage(actionDetails[ActionName.EditSeries].message),
-              icon: actionDetails[ActionName.EditSeries].icon,
-              action: ActionName.EditSeries,
+              title: intl.formatMessage(actionDetails[ActionName.EditEntity].message),
+              icon: actionDetails[ActionName.EditEntity].icon,
+              action: ActionName.EditEntity,
               onMouseenter: (event: Event) =>
                 (editMetadataActivator.value = event.currentTarget as Element),
               onClick: () => {
-                updateSeriesMetadata(() => callback(ActionName.EditSeries))
+                updateSeriesMetadata(() => callback(ActionName.EditEntity))
               },
             },
           ]
@@ -284,7 +305,6 @@ export function useSeriesActions(
         ? [
             {
               title: intl.formatMessage(actionDetails[ActionName.Analyze].message),
-
               action: ActionName.Analyze,
               onClick: () => {
                 analyzeSeries()
@@ -341,13 +361,14 @@ export function useSeriesActions(
       },
     ]
     const serverActions: ActionName[] = [
-      ActionName.EditSeries,
+      ActionName.EditEntity,
       ActionName.RefreshMetadata,
       ActionName.Analyze,
       ActionName.Delete,
       ActionName.Download,
       ActionName.AddToCollection,
       ActionName.AddToReadList,
+      ActionName.RemoveFromCollection,
       ActionName.MarkRead,
       ActionName.MarkUnread,
     ]
@@ -366,6 +387,18 @@ export function useSeriesActions(
   }
   //endregion
 
+  //region Remove from collection
+  const {
+    prepareDialog: showRemoveFromCollectionDialog,
+    activator: removeFromCollectionActivator,
+  } = useRemoveFromCollection()
+
+  function removeFromCollection(callback: () => void) {
+    if (contextCollectionId.value)
+      void showRemoveFromCollectionDialog([toValue(series).id], contextCollectionId.value, callback)
+  }
+  //endregion
+
   //region Add to read list
   const { prepareDialog: showAddToReadListDialog, activator: addToReadListActivator } =
     useAddToReadListDialog()
@@ -377,10 +410,10 @@ export function useSeriesActions(
 
   //region Update Series metadata
   const { prepareDialog: showEditSeriesMetadataDialog, activator: editMetadataActivator } =
-    useEditSeriesMetadataDialog()
+    useEditDialog()
 
   function updateSeriesMetadata(callback: () => void) {
-    showEditSeriesMetadataDialog(toValue(series), callback)
+    showEditSeriesMetadataDialog([toValue(series)], callback)
   }
   //endregion
 

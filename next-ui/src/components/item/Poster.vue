@@ -38,6 +38,8 @@
       :model-value="progressPercent"
       color="primary"
       height="10"
+      :rounded="false"
+      :stop-indicator="false"
       class="position-absolute bottom-0"
       style="top: unset"
     />

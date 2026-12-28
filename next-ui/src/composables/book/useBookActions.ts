@@ -13,7 +13,6 @@ import {
   useMarkBookUnread,
   useRefreshMetadataBook,
 } from '@/colada/books'
-import { useEditBookMetadataDialog } from '@/composables/book/useEditBookMetadataDialog'
 import { bookFileUrl } from '@/api/files'
 import { type Action, actionDetails, ActionName } from '@/types/action/action'
 import { useBook } from '@/composables/book/useBook'
@@ -22,6 +21,9 @@ import { bookReaderUrl } from '@/api/links'
 import type { BookDto } from '@/generated/openapi'
 import { useAddToReadListDialog } from '@/composables/book/useAddToReadListDialog'
 import { useAddToCollectionDialog } from '@/composables/series/useAddToCollectionDialog'
+import { BrowsingContextKey, popBrowsingContext } from '@/functions/browsing-context'
+import { useRemoveFromReadList } from '@/composables/book/useRemoveFromReadList'
+import { useEditDialog } from '@/composables/entity/useEditDialog'
 import { useOfflineLibraryStore } from '@/offline'
 import { MediaStatus } from '@/types/MediaStatus'
 
@@ -31,12 +33,19 @@ export function useBookActions(
 ) {
   const { isAdmin, hasRole } = useCurrentUser()
   const intl = useIntl()
-  const router = useRouter()
   const { confirm: dialogConfirm } = storeToRefs(useDialogsStore())
   const messagesStore = useMessagesStore()
   const display = useDisplay()
+  const router = useRouter()
   const { canRead, isEpubReader } = useBook(book)
   const { inProgress } = useBookReadProgress(book)
+
+  // browsing context
+  const context = inject(BrowsingContextKey, undefined)
+  const contextReadListId = computed(() => {
+    const top = popBrowsingContext(toValue(context))?.top
+    if (top?.type === 'readList') return top.id
+  })
 
   const offline = useOfflineLibraryStore()
   void offline.whenReady()
@@ -278,6 +287,19 @@ export function useBookActions(
             },
           ]
         : []),
+      ...(isAdmin.value && contextReadListId.value
+        ? [
+            {
+              title: intl.formatMessage(actionDetails[ActionName.RemoveFromReadList].message),
+              action: ActionName.RemoveFromReadList,
+              onMouseenter: (event: Event) =>
+                (removeFromReadListActivator.value = event.currentTarget as Element),
+              onClick: () => {
+                removeFromReadList(() => callback(ActionName.RemoveFromReadList))
+              },
+            },
+          ]
+        : []),
       ...(!toValue(book).readProgress?.completed
         ? [
             {
@@ -317,13 +339,13 @@ export function useBookActions(
       ...(isAdmin.value
         ? [
             {
-              title: intl.formatMessage(actionDetails[ActionName.EditBook].message),
-              icon: actionDetails[ActionName.EditBook].icon,
-              action: ActionName.EditBook,
+              title: intl.formatMessage(actionDetails[ActionName.EditEntity].message),
+              icon: actionDetails[ActionName.EditEntity].icon,
+              action: ActionName.EditEntity,
               onMouseenter: (event: Event) =>
                 (editMetadataActivator.value = event.currentTarget as Element),
               onClick: () => {
-                updateBookMetadata(() => callback(ActionName.EditBook))
+                updateBookMetadata(() => callback(ActionName.EditEntity))
               },
             },
           ]
@@ -404,13 +426,14 @@ export function useBookActions(
       },
     ]
     const serverActions: ActionName[] = [
-      ActionName.EditBook,
+      ActionName.EditEntity,
       ActionName.RefreshMetadata,
       ActionName.Analyze,
       ActionName.Delete,
       ActionName.Download,
       ActionName.AddToCollection,
       ActionName.AddToReadList,
+      ActionName.RemoveFromReadList,
       ActionName.MarkUnread,
     ]
     return items.map((action) => ({
@@ -437,12 +460,22 @@ export function useBookActions(
   }
   //endregion
 
+  //region Remove from read list
+  const { prepareDialog: showRemoveFromReadListDialog, activator: removeFromReadListActivator } =
+    useRemoveFromReadList()
+
+  function removeFromReadList(callback: () => void) {
+    if (contextReadListId.value)
+      void showRemoveFromReadListDialog([toValue(book)], contextReadListId.value, callback)
+  }
+  //endregion
+
   //region Update Book metadata
   const { prepareDialog: showEditBookMetadataDialog, activator: editMetadataActivator } =
-    useEditBookMetadataDialog()
+    useEditDialog()
 
   function updateBookMetadata(callback: () => void) {
-    showEditBookMetadataDialog(toValue(book), callback)
+    void showEditBookMetadataDialog([toValue(book)], callback)
   }
   //endregion
 

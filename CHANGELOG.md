@@ -1,3 +1,224 @@
+# [1.30.3](https://github.com/gotson/komga/compare/1.30.2...1.30.3) (2026-12-08)
+## 🐛 Fixes
+**nextui**
+- too long long press would hide bottom sheet ([2ed09aa](https://github.com/gotson/komga/commits/2ed09aa))
+- use default browsing context if unset ([8d147d6](https://github.com/gotson/komga/commits/8d147d6))
+- display card menu for non-admin users ([a9a1289](https://github.com/gotson/komga/commits/a9a1289))
+- proper queryCache cleanup on logout ([aa6729f](https://github.com/gotson/komga/commits/aa6729f))
+- hide activity icon for non-admin ([bfd94c9](https://github.com/gotson/komga/commits/bfd94c9))
+- progress bar styling ([93e3fb0](https://github.com/gotson/komga/commits/93e3fb0))
+
+**unscoped**
+- properly release lucene resources ([f34f090](https://github.com/gotson/komga/commits/f34f090)), closes [#2585](https://github.com/gotson/komga/issues/2585)
+
+## 🛠  Build
+**conveyor**
+- force specific jdk 25 version ([a5f3492](https://github.com/gotson/komga/commits/a5f3492))
+- use jdk 25 ([f27f2a0](https://github.com/gotson/komga/commits/f27f2a0))
+
+**webui**
+- update Browserslist db ([8ecb462](https://github.com/gotson/komga/commits/8ecb462))
+
+## 🌐 Translation
+**komga-tray**
+- translated using Weblate (Slovak) ([a44a22f](https://github.com/gotson/komga/commits/a44a22f))
+- translated using Weblate (Swedish) ([8a5f76c](https://github.com/gotson/komga/commits/8a5f76c))
+
+**nextui**
+- translated using Weblate (Slovak) ([ed9b2fc](https://github.com/gotson/komga/commits/ed9b2fc))
+- translated using Weblate (Croatian) ([fa9e821](https://github.com/gotson/komga/commits/fa9e821))
+
+**webui**
+- translated using Weblate (Slovak) ([00c5ed1](https://github.com/gotson/komga/commits/00c5ed1))
+- translated using Weblate (Swedish) ([6f0b75c](https://github.com/gotson/komga/commits/6f0b75c))
+- translated using Weblate (Spanish) ([f2e91f9](https://github.com/gotson/komga/commits/f2e91f9))
+- translated using Weblate (Croatian) ([070e932](https://github.com/gotson/komga/commits/070e932))
+
+## ⚙️ Dependencies
+**ci**
+- bump c2corg/browserslist-update-action from 2 to 3 ([da85ce5](https://github.com/gotson/komga/commits/da85ce5))
+
+**webui**
+- bump node-forge from 1.4.3 to 1.4.4 in /komga-webui ([60eae7b](https://github.com/gotson/komga/commits/60eae7b))
+- bump terser from 5.31.6 to 5.51.4 in /komga-webui ([dbcc675](https://github.com/gotson/komga/commits/dbcc675))
+- bump @babel/core from 7.22.17 to 7.29.16 in /komga-webui ([7d08930](https://github.com/gotson/komga/commits/7d08930))
+- bump http-proxy-middleware in /komga-webui ([8ec2d8a](https://github.com/gotson/komga/commits/8ec2d8a))
+- bump axios from 1.18.0 to 1.20.0 in /komga-webui ([19cb01b](https://github.com/gotson/komga/commits/19cb01b))
+
+# [1.30.2](https://github.com/gotson/komga/compare/1.30.1...1.30.2) (2026-11-23)
+## 🐛 Fixes
+**api**
+- honor properties in server.servlet.session.cookie ([db2ad64](https://github.com/gotson/komga/commits/db2ad64)), closes [#1501](https://github.com/gotson/komga/issues/1501)
+
+**komga**
+- bind spring session transaction manager to the correct datasource ([8867b38](https://github.com/gotson/komga/commits/8867b38)), closes [#2556](https://github.com/gotson/komga/issues/2556)
+- make ICU collators thread safe ([79c1c84](https://github.com/gotson/komga/commits/79c1c84)), closes [#2555](https://github.com/gotson/komga/issues/2555)
+
+## 🛠  Build
+**release**
+- fix syntax ([6e161b6](https://github.com/gotson/komga/commits/6e161b6))
+- cleanup obsolete release artifacts ([f4e3126](https://github.com/gotson/komga/commits/f4e3126))
+
+## 🌐 Translation
+**nextui**
+- translated using Weblate (Chinese (Simplified Han script)) ([d6d5374](https://github.com/gotson/komga/commits/d6d5374))
+- translated using Weblate (Croatian) ([6306b45](https://github.com/gotson/komga/commits/6306b45))
+
+**webui**
+- translated using Weblate (Croatian) ([2a0cf2c](https://github.com/gotson/komga/commits/2a0cf2c))
+
+## ⚙️ Dependencies
+**ci**
+- bump hydraulic-software/conveyor from 22.3 to 22.4 ([d4195ff](https://github.com/gotson/komga/commits/d4195ff))
+
+**webui**
+- bump node-forge from 1.4.2 to 1.4.3 in /komga-webui ([dac5929](https://github.com/gotson/komga/commits/dac5929))
+
+# [1.30.1](https://github.com/gotson/komga/compare/1.30.0...1.30.1) (2026-11-10)
+## 🐛 Fixes
+**api**
+- add CSP headers ([100795f](https://github.com/gotson/komga/commits/100795f))
+
+**komga**
+- temp table concurrency ([865dae1](https://github.com/gotson/komga/commits/865dae1)), closes [#2553](https://github.com/gotson/komga/issues/2553)
+
+**nextui**
+- add padding after user menu avatar ([37491c2](https://github.com/gotson/komga/commits/37491c2))
+
+## 🔄️ Changes
+**komga**
+- clarify logs when no thumbnail is found when analyzing book ([609e98a](https://github.com/gotson/komga/commits/609e98a)), closes [#2540](https://github.com/gotson/komga/issues/2540)
+
+## 🌐 Translation
+**komga-tray**
+- translated using Weblate (Spanish) ([1252a91](https://github.com/gotson/komga/commits/1252a91))
+
+**nextui**
+- translated using Weblate (Chinese (Simplified Han script)) ([a0dd8cf](https://github.com/gotson/komga/commits/a0dd8cf))
+- translated using Weblate (Korean) ([ae5972a](https://github.com/gotson/komga/commits/ae5972a))
+- translated using Weblate (French) ([d2e5358](https://github.com/gotson/komga/commits/d2e5358))
+- translated using Weblate (Turkish) ([6d34bef](https://github.com/gotson/komga/commits/6d34bef))
+
+**webui**
+- translated using Weblate (Chinese (Simplified Han script)) ([e94ca9a](https://github.com/gotson/komga/commits/e94ca9a))
+- translated using Weblate (Czech) ([1bf3ac2](https://github.com/gotson/komga/commits/1bf3ac2))
+- translated using Weblate (Turkish) ([504f876](https://github.com/gotson/komga/commits/504f876))
+
+# [1.30.0](https://github.com/gotson/komga/compare/1.29.2...1.30.0) (2026-11-04)
+## 🚀 Features
+**komga**
+- default to storing HTTP sessions in database ([1eccb04](https://github.com/gotson/komga/commits/1eccb04))
+
+**nextui**
+- add user settings to fill poster containers ([85b7514](https://github.com/gotson/komga/commits/85b7514))
+- add user menu and relocate some actions into it ([008f3c5](https://github.com/gotson/komga/commits/008f3c5))
+- persist/restore library sub-view ([b91a0c4](https://github.com/gotson/komga/commits/b91a0c4))
+- persist/restore sort ([4fbbbb0](https://github.com/gotson/komga/commits/4fbbbb0))
+- persist/restore non-transient filters ([27cde27](https://github.com/gotson/komga/commits/27cde27))
+- edit books in bulk ([27f8a42](https://github.com/gotson/komga/commits/27f8a42))
+- edit series in bulk ([bc78536](https://github.com/gotson/komga/commits/bc78536))
+- edit multiple series ([45f0cda](https://github.com/gotson/komga/commits/45f0cda))
+- edit multiple books ([dcb7c64](https://github.com/gotson/komga/commits/dcb7c64))
+- remove series from collection action in multi select bar ([52bca87](https://github.com/gotson/komga/commits/52bca87))
+- remove series from collection action in series menu ([2c4a9c1](https://github.com/gotson/komga/commits/2c4a9c1))
+- remove books from read list action in multi-select bar ([c5688ab](https://github.com/gotson/komga/commits/c5688ab))
+- remove book from read list action in book menu ([2213e69](https://github.com/gotson/komga/commits/2213e69))
+- organize collection elements ([19ba5cc](https://github.com/gotson/komga/commits/19ba5cc))
+- organize read list elements ([35ef3d7](https://github.com/gotson/komga/commits/35ef3d7))
+
+## 🐛 Fixes
+**api**
+- prevent concurrent user creation for unclaimed server ([c7397c2](https://github.com/gotson/komga/commits/c7397c2))
+
+**komga**
+- publish readlist/collection creation event after database commit ([3ae0def](https://github.com/gotson/komga/commits/3ae0def)), closes [#2434](https://github.com/gotson/komga/issues/2434) [#2496](https://github.com/gotson/komga/issues/2496)
+
+**nextui**
+- toggle for overview section not working on chrome mobile ([00444db](https://github.com/gotson/komga/commits/00444db))
+- when editing series metadata publisher and language could not be cleared ([48db4f4](https://github.com/gotson/komga/commits/48db4f4))
+- properly load vuetify messages for the current locale ([111b857](https://github.com/gotson/komga/commits/111b857)), closes [#2505](https://github.com/gotson/komga/issues/2505)
+- clarify wording for age restrictions ([ef1d65e](https://github.com/gotson/komga/commits/ef1d65e)), closes [#2538](https://github.com/gotson/komga/issues/2538)
+
+**webui**
+- clarify wording for age restrictions ([978169e](https://github.com/gotson/komga/commits/978169e)), closes [#2538](https://github.com/gotson/komga/issues/2538)
+
+## 🔄️ Changes
+**komga**
+- ktlint format ([ca1680c](https://github.com/gotson/komga/commits/ca1680c))
+
+**nextui**
+- extract common filter logic ([348986f](https://github.com/gotson/komga/commits/348986f))
+- move filter panel into dedicated component ([b56fd14](https://github.com/gotson/komga/commits/b56fd14))
+- simplify useFilters composable ([c6c0bdd](https://github.com/gotson/komga/commits/c6c0bdd))
+- use common action to edit books and series ([69aad4c](https://github.com/gotson/komga/commits/69aad4c))
+- relocate types ([44224ed](https://github.com/gotson/komga/commits/44224ed))
+- optional props for PosterUpload ([5e96d65](https://github.com/gotson/komga/commits/5e96d65))
+- optional model for LockIcon ([435ffec](https://github.com/gotson/komga/commits/435ffec))
+- extract i18n message definition ([a8cea1b](https://github.com/gotson/komga/commits/a8cea1b))
+- support nested actions for multi selection ([bcaab5f](https://github.com/gotson/komga/commits/bcaab5f))
+- remove unused component ([70452ee](https://github.com/gotson/komga/commits/70452ee))
+- relocate form components ([61642a1](https://github.com/gotson/komga/commits/61642a1))
+- extract poster update logic into composable ([152face](https://github.com/gotson/komga/commits/152face))
+- relocate functions ([021d918](https://github.com/gotson/komga/commits/021d918))
+- rename composable ([27131be](https://github.com/gotson/komga/commits/27131be))
+- reorganize components ([3cdf723](https://github.com/gotson/komga/commits/3cdf723))
+
+**webui**
+- replace deprecated api endpoints ([25c67d1](https://github.com/gotson/komga/commits/25c67d1))
+
+**unscoped**
+- adjust manifest colors ([78c40fd](https://github.com/gotson/komga/commits/78c40fd))
+
+## 🧪 Tests
+**nextui**
+- remove failing storybook test ([88264c7](https://github.com/gotson/komga/commits/88264c7))
+- update mock data ([4fa0e70](https://github.com/gotson/komga/commits/4fa0e70))
+
+## 🛠  Build
+**komga**
+- bump icu4j to 79.1 ([1a7c14f](https://github.com/gotson/komga/commits/1a7c14f))
+- bump jreleaser to 1.27.0 ([5d5ba73](https://github.com/gotson/komga/commits/5d5ba73))
+- bump sqlite-jdbc to 3.54.1.0 ([14406bc](https://github.com/gotson/komga/commits/14406bc))
+- fix warning when running jooq tasks ([c677169](https://github.com/gotson/komga/commits/c677169))
+
+**komga-tray**
+- remove unused required jdk modules ([1197846](https://github.com/gotson/komga/commits/1197846))
+
+**nextui**
+- rerun npm install ([75167e8](https://github.com/gotson/komga/commits/75167e8))
+
+**webui**
+- update Browserslist db ([d8a52fd](https://github.com/gotson/komga/commits/d8a52fd))
+
+**unscoped**
+- bump gradle to 9.8.2 ([459ad62](https://github.com/gotson/komga/commits/459ad62))
+
+## 🌐 Translation
+**komga-tray**
+- translated using Weblate (Italian) ([9e93e98](https://github.com/gotson/komga/commits/9e93e98))
+- translated using Weblate (Turkish) ([7c72dc5](https://github.com/gotson/komga/commits/7c72dc5))
+
+**nextui**
+- translated using Weblate ([b554404](https://github.com/gotson/komga/commits/b554404))
+- extract i18n message definition ([8ceabda](https://github.com/gotson/komga/commits/8ceabda))
+- extract missing strings ([d90a05c](https://github.com/gotson/komga/commits/d90a05c))
+
+**webui**
+- translated using Weblate (Chinese (Simplified Han script)) ([fac9e3c](https://github.com/gotson/komga/commits/fac9e3c))
+- translated using Weblate (Korean) ([29461cc](https://github.com/gotson/komga/commits/29461cc))
+- translated using Weblate (Turkish) ([1644007](https://github.com/gotson/komga/commits/1644007))
+
+## ⚙️ Dependencies
+**ci**
+- bump gradle/actions from 6.4.0 to 6.4.1 ([c77240b](https://github.com/gotson/komga/commits/c77240b))
+
+**nextui**
+- bump deps ([dea2c5d](https://github.com/gotson/komga/commits/dea2c5d))
+
+**webui**
+- bump follow-redirects from 1.16.1 to 1.16.2 in /komga-webui ([bb90668](https://github.com/gotson/komga/commits/bb90668))
+- bump node-forge from 1.4.0 to 1.4.2 in /komga-webui ([2e40cf6](https://github.com/gotson/komga/commits/2e40cf6))
+
 # [1.29.2](https://github.com/gotson/komga/compare/1.29.1...1.29.2) (2026-10-28)
 ## 🐛 Fixes
 **komga**
