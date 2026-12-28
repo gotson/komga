@@ -1395,11 +1395,7 @@ try {
     await page.reload()
     await page.getByText('Super Duck', { exact: true }).first().waitFor()
     for (const other of context.pages()) if (other !== page) await other.close()
-    await page.evaluate(() => {
-      document
-        .querySelector('#app')
-        .__vue_app__.config.globalProperties.$pinia._s.get('app').drawer = true
-    })
+    await page.locator('.v-app-bar .v-avatar[aria-haspopup="menu"]').click()
     await page.getByText('Logout', { exact: true }).click()
     await page.getByLabel('Email', { exact: true }).waitFor()
     networkDown = true
