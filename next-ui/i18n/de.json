@@ -1,9 +1,18 @@
 {
+  "+6DtMH": {
+    "defaultMessage": "Oberflächeneinstellungen"
+  },
   "+6YDzS": {
     "defaultMessage": "Keine Daten gefunden"
   },
   "+8++PW": {
     "defaultMessage": "Bibliothek erstellt: {library}"
+  },
+  "+C/+3o": {
+    "defaultMessage": "Liste darf nicht leer sein"
+  },
+  "+PNCoe": {
+    "defaultMessage": "Alternativer Titel"
   },
   "+TldjW": {
     "defaultMessage": "Nichts anzuzeigen"
