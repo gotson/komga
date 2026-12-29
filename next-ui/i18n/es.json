@@ -1,9 +1,15 @@
 {
+  "+6DtMH": {
+    "defaultMessage": "Interfaz de usuario"
+  },
   "+6YDzS": {
     "defaultMessage": "Datos no encontrados"
   },
   "+8++PW": {
     "defaultMessage": "Biblioteca creada: {library}"
+  },
+  "+PNCoe": {
+    "defaultMessage": "Titulo alternativo"
   },
   "+TldjW": {
     "defaultMessage": "Nada que mostrar"
@@ -22,6 +28,9 @@
   },
   "+r8FCS": {
     "defaultMessage": "Puerto de escucha del servidor"
+  },
+  "+sXZtI": {
+    "defaultMessage": "Cerrar"
   },
   "/5Gb4y": {
     "defaultMessage": "Eliminar"
@@ -866,6 +875,9 @@
   "WPxleH": {
     "defaultMessage": "Los archivos de libro serán eliminados<ul><li>Los archivos multimedia del libro serán eliminados del disco.</li><li>Los archivos que acompañan al libro serán eliminados del disco.</li><li>El libro será eliminado, así como sus metadatos y progreso de lectura.</li></ul><b>Esta acción no podrá deshacerse.</b>"
   },
+  "WSTiWA": {
+    "defaultMessage": "Notificación de añadir a la colección: serie añadida a la colección"
+  },
   "WVblsI": {
     "defaultMessage": "Número de páginas"
   },
@@ -889,6 +901,9 @@
   },
   "X80giU": {
     "defaultMessage": "Añadir"
+  },
+  "XCwAkR": {
+    "defaultMessage": "Abrir"
   },
   "XDV3Si": {
     "defaultMessage": "Más"
@@ -920,6 +935,9 @@
   "Xx+ITC": {
     "defaultMessage": "Mi actividad"
   },
+  "Xxk+hl": {
+    "defaultMessage": "Aparece en"
+  },
   "Xxu514": {
     "defaultMessage": "Eliminar archivos de la serie"
   },
@@ -950,6 +968,9 @@
   "YbkrN9": {
     "defaultMessage": "IP"
   },
+  "YeUvoE": {
+    "defaultMessage": "Rol personalizado..."
+  },
   "Ym48fa": {
     "defaultMessage": "No hay eventos recientes"
   },
@@ -968,6 +989,12 @@
   "ZEbDUo": {
     "defaultMessage": "Completado"
   },
+  "ZGppaw": {
+    "defaultMessage": "Series"
+  },
+  "ZPuFVu": {
+    "defaultMessage": "General"
+  },
   "ZWFPAg": {
     "defaultMessage": "Las contraseñas deben ser idénticas"
   },
@@ -980,8 +1007,14 @@
   "Zh8AOV": {
     "defaultMessage": "Editar Usuario"
   },
+  "ZiTv+F": {
+    "defaultMessage": "Las caratulas se han trasladado"
+  },
   "ZnjyI3": {
     "defaultMessage": "Mostrar menos"
+  },
+  "ZnnG58": {
+    "defaultMessage": "Caratula"
   },
   "Zozcfh": {
     "defaultMessage": "Fuente"
@@ -995,8 +1028,14 @@
   "aDFZOW": {
     "defaultMessage": "Correo electrónico"
   },
+  "aHyrmS": {
+    "defaultMessage": "Eliminar"
+  },
   "aOiU5f": {
     "defaultMessage": "Biblioteca actualizada: {library}"
+  },
+  "aR6KDt": {
+    "defaultMessage": "Idioma"
   },
   "aSDxrt": {
     "defaultMessage": "Archivos de la serie eliminados: {series}"
@@ -1007,11 +1046,17 @@
   "aYalqk": {
     "defaultMessage": "Selecciona algunos libros"
   },
+  "aeEb6w": {
+    "defaultMessage": "Descarta los cambios o deshaz tu última eliminación"
+  },
   "afXGQS": {
     "defaultMessage": "Directorio principal"
   },
   "am3r7e": {
     "defaultMessage": "Actualizar biblioteca"
+  },
+  "anhfpP": {
+    "defaultMessage": "Tipo de fichero no soportado"
   },
   "ap/Lnw": {
     "defaultMessage": "Crear enlaces duros/copiar archivos"
