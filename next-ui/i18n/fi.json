@@ -1,9 +1,18 @@
 {
+  "+6DtMH": {
+    "defaultMessage": "Käyttöliittymä"
+  },
   "+6YDzS": {
     "defaultMessage": "Tietoja ei löytynyt"
   },
   "+8++PW": {
     "defaultMessage": "Kirjasto luotu :{library}"
+  },
+  "+C/+3o": {
+    "defaultMessage": "Lista ei voi olla tyhjä"
+  },
+  "+PNCoe": {
+    "defaultMessage": "Vaihtoehtoinen otsikko"
   },
   "+TldjW": {
     "defaultMessage": "Ei näytettävää"
@@ -23,6 +32,18 @@
   "+r8FCS": {
     "defaultMessage": "Palvelimen kuunteluportti"
   },
+  "+sF9Fw": {
+    "defaultMessage": "Olemassaolevat arvot"
+  },
+  "+sXZtI": {
+    "defaultMessage": "Sulje"
+  },
+  "+y+9xL": {
+    "defaultMessage": "Liian suuri tiedostokoko: {filenames}"
+  },
+  "/4RRHN": {
+    "defaultMessage": "Lista ei voi olla tyhjä"
+  },
   "/5Gb4y": {
     "defaultMessage": "Poista"
   },
@@ -31,6 +52,9 @@
   },
   "/Acs82": {
     "defaultMessage": "Luo lukulista tai lisää lukulistaan"
+  },
+  "/LDx9p": {
+    "defaultMessage": "Vertaile kirjoja"
   },
   "/NAG9i": {
     "defaultMessage": "Ei tuloksia"
